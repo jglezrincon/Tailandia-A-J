@@ -296,6 +296,7 @@ function renderStatic(){
   const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
   $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
     (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]?'Reservado':'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'"'+(d[0]===now?' aria-current="date"':'')+'><b>'+d[1]+' '+d[2]+' ene</b><br>'+d[4]+'</a>').join('')+'</div></section>':'')).join('');
+  euros($('#dayGrid'));
 }
 function renderChecks(){
   const box=(r,how)=>'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[2]+(how&&r[3]?'<span class="how">'+r[3]+'</span>':'')+'</span></label></li>';
