@@ -207,8 +207,11 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div></section>
   <section class="band" id="maleta"><div class="wrap">
     <h2>Maleta</h2>
+    <div class="grp">Llevar de casa<small>el vuelo a Krabi solo incluye 5 kg de mano por persona</small></div>
     <div class="lbl" id="malCount"></div><div class="bar"><i id="malBar"></i></div>
     <ul class="check" id="mal"></ul>
+    <div class="grp" style="margin-top:30px">Comprar al llegar<small>en un 7-Eleven o tienda; antes de ir a Koh Mook</small></div>
+    <ul class="check" id="com"></ul>
   </div></section>
   <section class="band" id="diario" style="background:var(--sand)"><div class="wrap">
     <h2>Diario en Polarsteps</h2>
@@ -274,9 +277,15 @@ const RES=[
 ['tdac','fin','TDAC rellenada (29–31 dic)','Gratis, solo en tdac.immigration.go.th. Guardad el QR.']
 ];
 const MAL=[
-['libros','Libros (en las islas no hay)'],['repe','Repelente fuerte'],['crema','Crema solar respetuosa con el arrecife'],['escarpines','Calzado que se pueda mojar'],
-['estanca','Bolsa estanca'],['snorkel','Gafas y tubo de snorkel'],['titulo','Titulación de buceo'],['mochila','Mochila pequeña para las lanchas'],
-['pasaporte','Pasaporte'],['baht','Algo de efectivo en baht'],['templo','Ropa que cubra hombros y rodillas para templos'],['copias','Reservas guardadas en el móvil'],['botella','Botella reutilizable'],['tdacqr','Captura del QR de la TDAC']
+['pasaporte','Pasaporte'],['tdacqr','Captura del QR de la TDAC'],['copias','Reservas guardadas en el móvil'],['tarjetas','Tarjetas y algo de efectivo'],
+['medic','Medicinas habituales y botiquín básico'],['adaptador','Cargador, batería externa y adaptador'],['templo','Ropa que cubra hombros y rodillas para templos'],['bano','Bañadores y ropa ligera'],
+['escarpines','Calzado que se pueda mojar'],['libros','Libros (en las islas no hay)'],['mochila','Mochila pequeña para las lanchas'],['botella','Botella reutilizable']
+];
+const COM=[
+['repe','Repelente','En Bangkok, al llegar. Unos 50–120 THB'],['crema','Crema solar','En Lanta. Mirad que no dañe el coral: en los parques hay cremas prohibidas. Unos 200–400 THB'],
+['after','After sun o aloe','En Lanta. Unos 80–200 THB'],['aseo','Champú, gel y pasta de dientes','Tamaño pequeño. Unos 20–60 THB cada uno'],
+['suero','Suero oral, por el calor','Unos 10–20 THB el sobre'],['lluvia','Chubasquero fino','Unos 30–60 THB'],
+['chanclas','Chanclas','En Chatuchak o Lanta. Unos 100–200 THB'],['estanca','Bolsa estanca','En tiendas de Lanta. Unos 150–350 THB'],['snorkel','Gafas y tubo de snorkel','Mejor no comprar: las prestan en las excursiones']
 ];
 
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -303,6 +312,7 @@ function renderChecks(){
   $('#resDoneBox').style.display=done.length?'':'none';$('#resDoneSum').textContent='Ya hecho ('+done.length+')';
   $('#resCount').textContent=done.length+' de '+RES.length+' hechas · quedan '+pend.length;$('#resBar').style.width=(100*done.length/RES.length)+'%';
   $('#mal').innerHTML=MAL.map(r=>'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[1]+'</span></label></li>').join('');
+  $('#com').innerHTML=COM.map(r=>'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[1]+'<span class="how">'+r[2]+'</span></span></label></li>').join('');euros($('#com'));
   const n=MAL.filter(r=>state.done[r[0]]).length;$('#malCount').textContent=n+' de '+MAL.length+' en la maleta';$('#malBar').style.width=(100*n/MAL.length)+'%';
 }
 function renderPs(){
