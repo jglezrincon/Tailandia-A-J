@@ -241,8 +241,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="tickets">
       <div class="ticket"><div class="lbl">Ida · Iberojet E9-845 · tarifa Basic</div><div class="big">MAD → BKK</div>
         <div class="row"><span>Jue 31 dic, 21:45</span><span>Vie 1 ene, 15:30</span></div><div class="lbl">11 h 45 min</div></div>
-      <div class="ticket"><div class="lbl">VietJet VZ342 · tarifa Eco · pendiente de confirmar</div><div class="big">BKK → KBV</div>
-        <div class="row"><span>Dom 3 ene, 14:25</span><span>Dom 3 ene, 15:55</span></div><div class="lbl">1 h 30 min · solo equipaje de mano, 5 kg por persona</div></div>
+      <div class="ticket"><div class="lbl">VietJet VZ342 · tarifa Eco · confirmado</div><div class="big">BKK → KBV</div>
+        <div class="row"><span>Dom 3 ene, 14:25</span><span>Dom 3 ene, 15:55</span></div><div class="lbl">1 h 30 min · solo equipaje de mano, 5 kg por persona · 92,07 € cada una</div></div>
       <div class="ticket"><div class="lbl">Vuelta · Iberojet E9-846 · tarifa Basic</div><div class="big">BKK → MAD</div>
         <div class="row"><span>Vie 15 ene, 18:35</span><span>Sáb 16 ene, 02:25</span></div><div class="lbl">13 h 50 min</div></div>
     </div>
@@ -262,7 +262,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <footer style="margin-top:28px">Horarios de lanchas y duraciones son orientativos: confirmadlos al reservar.</footer>
   </div></section>
 </main>
-<script type="application/json" id="state" data-k>{"done":{"h-bkk1":true}}</script>
+<script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true}}</script>
 <script data-k>
 {
 const $=s=>document.querySelector(s);
@@ -290,7 +290,7 @@ const DAYS=[
 ['2027-01-15','Vie','15','Bangkok','Vuelta a casa',['Mañana tranquila y últimas compras','En el aeropuerto hacia las 15:30','Vuelo E9-846 a las 18:35'],'Avión']
 ];
 const TRANS=[
-['3 ene','Bangkok → Krabi','Avión','14:25–15:55','VietJet VZ342 desde Suvarnabhumi (BKK); pendiente de confirmar. Sin maleta facturada'],
+['3 ene','Bangkok → Krabi','Avión','14:25–15:55','VietJet VZ342 desde Suvarnabhumi (BKK), confirmado. 92,07 € por persona. Sin maleta facturada'],
 ['3 ene','Aeropuerto de Krabi → Koh Lanta','Furgoneta o taxi','2–3 h','Incluye un cruce corto en ferri'],
 ['7 ene','Koh Lanta → Koh Kradan','Lancha rápida','corto','La lancha Lanta–Lipe para en Kradan; solo en temporada alta'],
 ['9 ene','Koh Kradan → Koh Lipe','Lancha rápida','unas 2–3 h','Sale por la mañana; solo en temporada alta'],
@@ -302,7 +302,7 @@ const GRP=[['ya','Esta semana','lo que antes se llena'],['dic','Antes del 15 de 
 const RES=[
 ['h-kradan','ya','Alojamiento en Koh Kradan, 7–9 ene (2 noches)','Hay muy pocos alojamientos: se llenan antes que nada.'],
 ['h-lipe','ya','Alojamiento en Koh Lipe, 9–13 ene (4 noches)','Mejor en Sunrise Beach.'],
-['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene, 14:25: pendiente de confirmar','VietJet VZ342, ya pedido en Booking. Marcadlo cuando llegue el email de confirmación.'],
+['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene, 14:25: confirmado','VietJet VZ342.'],
 ['v-hdy','ya','Vuelo Hat Yai → Bangkok, 13 ene por la tarde','Que deje margen tras la lancha y la furgoneta (unas 3 h 30).'],
 ['l-kradan','ya','Lancha Lanta → Kradan, 7 ene','En 12go.asia o con el operador.'],
 ['l-lipe','ya','Lancha Kradan → Lipe, 9 ene','Igual: 12go.asia o el operador.'],
