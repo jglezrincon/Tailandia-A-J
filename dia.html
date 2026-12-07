@@ -33,14 +33,19 @@ li.v{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-templa
 .pn{display:flex;justify-content:space-between;gap:16px;margin:28px 0 12px}
 .pn a{font-weight:600;min-height:44px}
 footer{color:var(--soft);font-size:14px;padding:0 0 40px}
-a:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
+.jump{position:static;border:0;display:flex;flex-wrap:wrap;gap:0 18px;padding-top:12px}.jump a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.pick{background:var(--sand);border-radius:14px;padding:16px 18px;margin:8px 0}.pick h2{margin:0 0 4px;color:var(--ink)}.pick p,.pick ul{margin:4px 0}.pick ul{padding-left:20px}
+li.e{grid-template-columns:minmax(0,1fr)}.a{display:flex;flex-wrap:wrap;gap:0 20px}
+.c{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;cursor:pointer}.c input{width:22px;height:22px;accent-color:#0f7b84;margin:0}
+html{scroll-padding-top:76px}
+input:focus-visible,a:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="w"><a href="index.html#ruta">← Todo el viaje</a><h1 id="h"></h1><p id="s"></p></div></header>
 <nav aria-label="Días del viaje"><div class="days" id="n"></div></nav>
 <main class="w" id="m"></main>
-<footer class="w">Horas orientativas. Los precios con «unos» son estimaciones; comprobadlos antes de reservar. Cambio usado: 1 € = 36,8 THB (7 de diciembre de 2026).</footer>
+<footer class="w">Horas orientativas. Los precios con «unos» son estimaciones; comprobadlos antes de reservar. Lo que elegís se guarda solo en vuestro móvil. Cambio usado: 1 € = 36,8 THB (7 de diciembre de 2026).</footer>
 <script>
 // Visita: [hora, nombre, descripción, horario y precio, búsqueda en el mapa, opcional]. Un texto suelto es un subtítulo.
 const D={
@@ -160,17 +165,53 @@ tip:'Para Ayutthaya, hombros y rodillas cubiertos, agua y sombrero.'},
 ['15:30','En el aeropuerto','Facturación de Iberojet.','','Suvarnabhumi Airport'],
 ['18:35','Vuelo a Madrid','E9-846. Llegada el sábado 16 a las 02:25.','','']],
 tip:'Gastad los baht que os queden.'}};
+// Para elegir: día -> [[grupo, [[nombre, descripción, horario y precio, mapa], ...]], ...]
+const LN=[['Nature House Cafe','El café del propio hotel. Huevos, aguacate, tortitas y buen café.','Desde las 7:30 · Unos 150–250 THB por persona','Nature House Cafe Koh Lanta']],
+GAL=['Galapagos','Pan de masa madre casero y jardín tranquilo. Id antes de las 9:30, que se llena.','8:00–15:00 · Cierra los martes · Unos 200–350 THB por persona','Galapagos artisan cafe Koh Lanta'],
+PAD=['Pad Thai @ Klong Nin','Puesto sencillo con muy buenos curris. Puede haber cola.','12:00–21:30 · Unos 80–180 THB por persona','Pad Thai Klong Nin Koh Lanta'],
+MIA=['Lanta Miami','Mesas en la arena, muy cerca del hotel. Tiene espectáculo de fuego; la cocina va lenta.','11:00–22:00 · Unos 200–400 THB por persona','Lanta Miami Restaurant Koh Lanta'],
+SEA=['South and Sea','Cena en la playa con puesta de sol. Reservad mesa.','11:00–21:30 · Unos 200–400 THB por persona','South and Sea Beach Bar Koh Lanta'],
+JAI=['Jai-Dee Home','Familiar, en la playa. Curris y satay. Llegad antes del atardecer.','Hasta las 22:00 · Unos 200–350 THB por persona','Jai-Dee Home Klong Nin Koh Lanta'],
+NHC=['Nature House Cafe','En el propio hotel: lo más fácil si llegáis cansadas.','Hasta las 22:00 · Unos 150–300 THB por persona','Nature House Cafe Koh Lanta'],
+APS=['Apsara (Old Town)','Pescado entero y marisco, en una terraza sobre el mar.','11:00–21:00 · Unos 200–400 THB por persona','Apsara Restaurant Lanta Old Town'],
+SHI=['Shine Talay (Old Town)','Terraza con vistas y carta variada; también desayunos.','Hasta las 22:00 · Unos 150–350 THB por persona','Shine Talay Lanta Old Town'],
+MAS=['Masaje By The Sea','Frente al mar, a un paseo del hotel.','9:00–21:00 · Unos 400–700 THB la hora','By The Sea Massage Koh Lanta'],
+COC=['Clase de cocina: Cooking with Mon','Elegís los platos y os los cenáis. Unas 4 h 30; preguntad por la recogida.','Reservad antes · Unos 1.500–2.000 THB por persona','Cooking with Mon Koh Lanta'],
+BAT=['Taller de batik en Old Town','Pintáis vuestro propio pareo: buen recuerdo. Es por la mañana, así que id antes a Old Town.','10:00–14:30, cierra los viernes · Unos 700–1.000 THB por persona','Sriraya Batik Class Koh Lanta'],
+ANI=['Lanta Animal Welfare','Refugio de perros y gatos con visita guiada.','Lun a sáb, 10:00–12:00 y 13:00–16:00 · Donativo','Lanta Animal Welfare'];
+const E={
+1:[['Cena',[['Krua Pradipat','Tailandés tradicional en la calle del hotel, con pocos turistas.','Hasta medianoche · Unos 150–350 THB por persona','Krua Pradipat Original Bangkok'],['BurnBusaba','Cocina del noreste (isan): ensaladas picantes y parrilla, enfrente del hotel.','10:00–22:00 · Unos 150–350 THB por persona','BurnBusaba Pradiphat Saphan Khwai'],['Prik-Yuak','Más bonito: una antigua guardería con jardín. Id pronto.','Hasta las 21:30 · Unos 350–600 THB por persona','Prik-Yuak Pradiphat Bangkok'],['Lay Lao (Ari)','Muy conocido por su comida isan, junto al BTS de Ari.','Hasta las 22:00 · Unos 200–400 THB por persona','Lay Lao Ari Bangkok']]],
+['Más planes',[['Loy High, azotea','Copa con vistas en un noveno piso, entre Ari y Saphan Khwai.','17:30–2:00 · Unos 200–350 THB la copa','Loy High 9th Floor Bangkok']]]],
+2:[['Comida, entre Wat Pho y Wat Arun',[['Aroy Tatien','Satay, helado de coco y cocina casera, barato.','11:30–20:00 · Unos 100–200 THB por persona','Aroy Tatien Bangkok'],['Baan ThaTien','Tranquilo, para descansar del calor.','8:00–19:00 · Unos 120–250 THB por persona','Baan ThaTien Bangkok'],['Supanniga Eating Room','El capricho: junto al río, con vistas a Wat Arun. Reservad.','10:00–22:00 · Unos 500–900 THB por persona','Supanniga Eating Room Tha Tien']]],
+['Cena en Chinatown',[['Nai Ek Roll Noodle','Sopa de fideos enrollados y cerdo crujiente. Un clásico.','7:30–0:30 · Unos 80–180 THB por persona','Nai Ek Roll Noodle Yaowarat'],['Padthai de Soi Phiphaksa','Puesto de callejón; pad thai hecho al momento.','17:00–0:30 · Unos 60–150 THB por persona','Padthai Soi Phiphaksa 1 Bangkok'],['Hagow Yaowarat','Dim sum, si queréis sentaros con aire acondicionado.','11:00–21:30 · Unos 200–400 THB por persona','HAGOW Yaowarat'],['Xie Chinatown','Cangrejo al curri.','15:30–0:30 · Unos 250–450 THB por persona','Xie Chinatown Yaowarat']]],
+['Más planes',[['Yaowarat Old Market','Mercado nocturno para picar, en plan antiguo.','15:00–23:00 · Gratis','Walking Street Yaowarat Old Market']]]],
+3:[['Comida antes del vuelo',[['Puestos de Or Tor Kor','Curris, brochetas, mango y arroz dulce: limpio y fácil.','6:00–18:00 · Unos 100–250 THB por persona','Or Tor Kor Market Bangkok'],['Magic Food Point','El comedor barato de Suvarnabhumi, planta baja.','Unos 80–150 THB por persona','Magic Food Point Suvarnabhumi']]],
+['Cena al llegar a Lanta',[NHC,PAD,JAI]]],
+4:[['Desayuno',[...LN,GAL]],['Comida',[PAD,MIA]],['Cena',[SEA,JAI,MIA]],['Más planes',[MAS,ANI,['Diamond Cliff','Copa con vistas sobre Nui Beach; mejor por la vista que por la comida.','8:00–21:00','Diamond Cliff restaurant Koh Lanta']]]],
+5:[['Desayuno',LN],['Comida',[PAD,MIA,SHI]],['Cena',[APS,SHI,['Same Same But Different (Kantiang)','En la playa, para el atardecer si hacéis la opción B.','Hasta las 22:00 · Unos 250–450 THB por persona','Same Same But Different Koh Lanta'],SEA]],['Más planes',[BAT,COC,MAS,ANI]]],
+6:[['Desayuno',[...LN,GAL]],['Comida',[PAD,MIA]],['Cena',[APS,SEA,JAI,NHC]],['Más planes',[BAT,COC,MAS,ANI]]],
+7:[['Desayuno antes de la lancha',[...LN,['Zente Cafe','Cerca de Saladan, si os recogen pronto.','Desde las 7:30 · Unos 150–250 THB por persona','Zente cafe Koh Lanta']]]]
+};
+let S={};try{S=JSON.parse(localStorage.getItem('tailandia27-elegido')||'{}')||{}}catch(e){}
 let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
 const x=D[n],$=i=>document.getElementById(i),map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
 document.title='Día '+n+': '+x.t;$('h').textContent=x.t;$('s').textContent=x.w+' '+n+' de enero · '+(n===15?'Dormís en el avión':'Dormís en: '+x.d);
 $('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
-let html='',open=false;
+const chk=(id,t)=>'<label class="c"><input type="checkbox" data-c="'+id.replace(/"/g,'&quot;')+'"'+((S[n]||[]).includes(id)?' checked':'')+'> '+t+'</label>';
+let html='<nav class="jump" aria-label="En este día">'+(E[n]?'<a href="#planes">Planes</a>'+E[n].map((g,k)=>'<a href="#g'+k+'">'+g[0]+'</a>').join(''):'')+'</nav><section class="pick" id="pick" aria-live="polite"></section><div id="planes">',open=false;
+const item=(v,t,ck)=>'<li class="v'+(t?'':' e')+'">'+(t?'<div class="t">'+t+'</div>':'')+'<div><h3>'+v[0]+(v[4]?'<span class="o">Opcional</span>':'')+'</h3><p>'+v[1]+'</p>'+(v[2]?'<p class="i">'+v[2]+'</p>':'')+'<div class="a">'+(ck?chk(ck,'Elegir'):'')+(v[3]?'<a class="m" href="'+map(v[3])+'">Ver en el mapa</a>':'')+'</div></div></li>';
 for(const v of x.v){
-  if(typeof v==='string'){html+=(open?'</ol>':'')+'<h2>'+v+'</h2><ol>';open=true;continue}
+  if(typeof v==='string'){html+=(open?'</ol>':'')+'<h2>'+v+'</h2>'+(/^(Opción|Plan) /.test(v)?chk(v,'Elegir esta opción'):'')+'<ol>';open=true;continue}
   if(!open){html+='<ol>';open=true}
-  html+='<li class="v"><div class="t">'+v[0]+'</div><div><h3>'+v[1]+(v[5]?'<span class="o">Opcional</span>':'')+'</h3><p>'+v[2]+'</p>'+(v[3]?'<p class="i">'+v[3]+'</p>':'')+(v[4]?'<a class="m" href="'+map(v[4])+'">Ver en el mapa</a>':'')+'</div></li>';
+  html+=item([v[1],v[2],v[3],v[4],v[5]],v[0],v[5]?v[1]:'');
 }
-$('m').innerHTML=html+'</ol><p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'">Día '+(n+1)+' →</a>':'')+'</div>';
+html+='</ol></div>';
+(E[n]||[]).forEach((g,k)=>{html+='<section id="g'+k+'"><h2>'+g[0]+'</h2><ol>'+g[1].map(q=>item(q,'',g[0]+': '+q[0])).join('')+'</ol></section>'});
+$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'">Día '+(n+1)+' →</a>':'')+'</div>';
+function pick(){const l=S[n]||[],p=$('pick');if(!document.querySelector('[data-c]')){p.remove();return}
+  p.innerHTML='<h2>Lo que habéis elegido</h2>'+(l.length?'<ul>'+l.map(t=>'<li>'+t+'</li>').join('')+'</ul><a class="m" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Tailandia, '+x.w+' '+n+' de enero:\n'+l.map(t=>'- '+t).join('\n'))+'">Enviar por WhatsApp</a>':'<p>Nada todavía. Marcad «Elegir» en lo que os guste.</p>')}
+document.addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const l=(S[n]||[]).filter(t=>t!==id);if(e.target.checked)l.push(id);S[n]=l;try{localStorage.setItem('tailandia27-elegido',JSON.stringify(S))}catch(_){ }pick()});
+pick();
 
 function euros(root){const R=36.8,num=s=>+s.replace(/\./g,''),f=x=>{const e=x/R;return (e<10?e.toFixed(1):String(Math.round(e))).replace('.',',').replace(',0','')};
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?2:1}),a=[];while(w.nextNode())a.push(w.currentNode);
