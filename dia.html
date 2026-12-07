@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Día a día · Tailandia</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;700&family=Sarabun:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#061d23);--ink:light-dark(#0c2328,#e6f2f1);--soft:light-dark(#4a6168,#9bb7b9);--sea:#0a5560;--teal:light-dark(#0b6b73,#5cc4c6);--coral:light-dark(#c9371c,#ff8066);--sand:light-dark(#f3ead9,#0e2f37);--line:light-dark(#d9e3e2,#1d434b)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bai Jamjuree",system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+a{color:var(--teal)}
+.w{max-width:720px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(180deg,#0a4b56,var(--sea));color:#f2fbfa;padding:14px 0 28px}
+header a{color:#d5f0ee;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header h1{font-size:clamp(32px,8vw,46px);margin:8px 0 6px}
+header p{margin:0;color:#c9e8e7}
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:720px;margin:0 auto}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.days a{flex:none;min-width:44px;height:44px;display:grid;place-items:center;border-radius:99px;text-decoration:none;font-weight:600;color:var(--ink)}
+.days a[aria-current]{background:var(--sea);color:#fff}
+.sum{margin:24px 0 0}
+h2{font-size:21px;margin:30px 0 2px;color:var(--teal)}
+ol{list-style:none;margin:0;padding:0}
+li.v{padding:18px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:66px minmax(0,1fr);gap:12px}
+.t{font:700 17px/1.3 "Bai Jamjuree",sans-serif;color:var(--coral);font-variant-numeric:tabular-nums}
+.v h3{font-size:20px}.v p{margin:5px 0 0}
+.i{color:var(--soft);font-size:15px}
+.m{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.o{font:600 13px Sarabun,sans-serif;border:1px solid currentColor;color:var(--soft);border-radius:6px;padding:0 7px;margin-left:8px;white-space:nowrap}
+.tip{background:var(--sand);border-radius:14px;padding:16px 18px;margin:26px 0 0}
+.pn{display:flex;justify-content:space-between;gap:16px;margin:28px 0 12px}
+.pn a{font-weight:600;min-height:44px}
+footer{color:var(--soft);font-size:14px;padding:0 0 40px}
+a:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="w"><a href="index.html#ruta">← Todo el viaje</a><h1 id="h"></h1><p id="s"></p></div></header>
+<nav aria-label="Días del viaje"><div class="days" id="n"></div></nav>
+<main class="w" id="m"></main>
+<footer class="w">Horas orientativas. Precios y horarios consultados en diciembre de 2026: comprobadlos antes de ir.</footer>
+<script>
+// Visita: [hora, nombre, descripción, horario y precio, búsqueda en el mapa, opcional]. Un texto suelto es un subtítulo.
+const D={
+1:{w:'Vie',t:'Llegada a Bangkok',d:'MIDO Hotel, Bangkok',v:[
+['15:30','Aterrizaje en Suvarnabhumi','Inmigración y maletas: contad más de una hora. Tened a mano el QR de la TDAC.','','Suvarnabhumi Airport'],
+['17:00','Al hotel','Grab directo, lo más cómodo con maletas. O tren hasta Phaya Thai y BTS hasta Saphan Khwai.','','MIDO Hotel Pradiphat Road Bangkok'],
+['19:30','Cena en Ari','Barrio tranquilo de cafés y sitios para cenar, a una parada de BTS.','','Ari BTS Station Bangkok']],
+tip:'Entrada en el hotel hasta medianoche. Acostaos pronto: mañana hay templos.'},
+2:{w:'Sáb',t:'Templos, río y Chinatown',d:'MIDO Hotel, Bangkok',v:[
+['9:00','Desayuno y metro','Desayuno en el hotel. Metro azul (MRT) directo de Chatuchak Park a Sanam Chai.','','Sanam Chai MRT Bangkok'],
+['10:00','Wat Pho','El Buda reclinado de 46 metros. Dentro está la escuela de masaje más famosa del país.','Desde las 8:00 · 300 THB en efectivo','Wat Pho Bangkok'],
+['12:00','Comer en Tha Tien','Puestos y terrazas junto al embarcadero.','','Tha Tien Pier Bangkok'],
+['13:30','Wat Arun','Barca para cruzar el río. El templo cubierto de porcelana de colores.','8:00–18:00 · 200 THB','Wat Arun Bangkok'],
+['16:00','Talat Noi','Callejuelas antiguas, murales y cafés junto al río.','','Talat Noi Bangkok',1],
+['18:30','Chinatown (Yaowarat)','Cena de puesto en puesto. Vuelta en metro desde Wat Mangkon.','Mejor al anochecer','Yaowarat Road Bangkok']],
+tip:'Hombros y rodillas cubiertos para los templos. Si pesa el jet lag, saltaos Talat Noi.'},
+3:{w:'Dom',t:'Chatuchak y vuelo a Krabi',d:'Koh Lanta',v:[
+['8:00','Desayuno y maletas hechas','Dejadlas en recepción antes de salir.','','MIDO Hotel Pradiphat Road Bangkok'],
+['9:00','Mercado de Chatuchak','Artesanía, cerámica, ropa y comida. Id al abrir, con menos calor; algunos puestos abren hacia las 10:00. BTS hasta Mo Chit, una parada.','Sáb y dom, 9:00–18:00 · Gratis','Chatuchak Weekend Market Bangkok'],
+['11:00','Fin del mercado','Es la hora límite para no ir corriendo.','',''],
+['11:30','Recoger maletas','La salida del hotel es hasta las 12:00.','','MIDO Hotel Pradiphat Road Bangkok'],
+['11:45','Al aeropuerto','BTS hasta Phaya Thai y tren, o Grab. Confirmad de qué aeropuerto sale el vuelo.','','Suvarnabhumi Airport'],
+['14:35','Vuelo a Krabi','Hora orientativa: aún por reservar. Aterrizad antes de las 17:30.','','Krabi Airport'],
+['16:45','Coche a Koh Lanta','De 2 a 3 horas, con el ferri de coches incluido.','Ferri de 6:00 a 22:00','Hua Hin Pier Krabi'],
+['20:00','Llegada al hotel','Avisad de que llegáis de noche.','','Kantiang Bay Koh Lanta']],
+tip:'Comprad cosas pequeñas: las lleváis de isla en isla y el equipaje del vuelo a Krabi va justo.'},
+4:{w:'Lun',t:'Playa en Koh Lanta',d:'Koh Lanta',v:[
+['Mañana','Kantiang Bay','Bahía de arena clara y agua tranquila. Día de no hacer nada.','Gratis','Kantiang Bay Koh Lanta'],
+['Tarde','Nui Beach','Cala pequeña entre Klong Nin y Kantiang; se baja por un sendero.','','Nui Beach Koh Lanta',1],
+['18:00','Atardecer','En la propia playa: toda la costa oeste mira a la puesta de sol.','','Klong Nin Beach Koh Lanta']],
+tip:'Primer día de sol fuerte: crema y sombra a mediodía.'},
+5:{w:'Mar',t:'Old Town',d:'Koh Lanta',v:[
+['Mañana','Playa','Sin prisas.','','Klong Nin Beach Koh Lanta'],
+['14:30','Lanta Old Town','Casas de madera sobre pilotes, batik y joyería hecha a mano.','Gratis','Lanta Old Town'],
+['16:00','Hammock House','Hamacas tejidas por la tribu Mlabri.','','Hammock House Koh Lanta'],
+['17:30','Cena sobre el mar','Restaurantes con terraza encima del agua.','','Lanta Old Town restaurants']],
+tip:'Id en taxi o tuk-tuk y dejad pactada la vuelta: de noche hay pocos.'},
+6:{w:'Mié',t:'Playa y libro',d:'Koh Lanta',v:[
+['Mañana','Klong Nin','Playa larga con cafés a pie de arena.','Gratis','Klong Nin Beach Koh Lanta'],
+['Día','Snorkel en Koh Rok','Excursión de día entero en lancha, en lugar de la playa.','Reservad el día antes · parque nacional aparte','Koh Rok',1],
+['Tarde','Maletas','Confirmad la hora de la lancha y la recogida.','','']],
+tip:'Sacad efectivo hoy: en Kradan no contéis con cajeros.'},
+7:{w:'Jue',t:'Lancha a Koh Kradan',d:'Koh Kradan',v:[
+['Mañana','Muelle de Saladan','Recogida en el hotel y lancha hacia Kradan.','Hora según la reserva','Saladan Pier Koh Lanta'],
+['Mediodía','Playa principal de Kradan','Arena blanca y agua transparente frente al hotel.','Parque nacional: puede haber tasa','Koh Kradan Beach'],
+['18:00','Sunset Beach','Un sendero corto cruza la isla hasta la playa del atardecer. Llevad linterna.','','Sunset Beach Koh Kradan']],
+tip:'La lancha suele dejar en la orilla: calzado que se pueda mojar y bolsa estanca.'},
+8:{w:'Vie',t:'Snorkel en Kradan',d:'Koh Kradan',v:[
+['Mañana','Snorkel desde la orilla','El arrecife está frente a la playa principal. Mejor con marea alta.','Gratis con gafas propias','Koh Kradan Beach'],
+['10:00','Cueva Esmeralda (Koh Mook)','En barca, y 80 metros nadando a oscuras hasta una playa escondida. La hora depende de la marea: preguntad en el hotel.','Parque nacional: 200 THB','Emerald Cave Koh Mook',1],
+['Tarde','Hamaca y libro','El plan principal.','','']],
+tip:'A la cueva, solo con barquero, chaleco y linterna, y con el mar en calma.'},
+9:{w:'Sáb',t:'Lancha a Koh Lipe',d:'Koh Lipe',v:[
+['Mañana','Lancha a Koh Lipe','Unas 2 o 3 horas.','Hora según la reserva','Koh Lipe'],
+['Mediodía','Llegada y hotel','Se llega a Pattaya Beach; taxi local hasta Sunrise.','Parque nacional: 200 THB','Pattaya Beach Koh Lipe'],
+['19:00','Walking Street','Cena y paseo; todo a pie.','','Walking Street Koh Lipe']],
+tip:'Guardad el recibo del parque: puede servir para las excursiones de los días siguientes.'},
+10:{w:'Dom',t:'Snorkel en Sunrise Beach',d:'Koh Lipe',v:[
+['Mañana','Sunrise Beach','Arrecife cerca de la orilla, sin barco. Cuidado con las barcas.','Gratis','Sunrise Beach Koh Lipe'],
+['Tarde','Elegir el buceo','Pasad por un centro si queréis salir mañana.','','Koh Lipe dive center',1],
+['18:00','Sunset Beach','Atardecer en la playa más recogida de la isla.','','Sunset Beach Koh Lipe']],
+tip:'Amanece sobre el mar hacia las 6:30, justo delante.'},
+11:{w:'Lun',t:'Buceo o Koh Adang',d:'Koh Lipe',v:[
+['Mañana','Salida de buceo','Temprano, con el mar más tranquilo. Llevad la titulación.','Reservad el día antes','Koh Lipe dive center',1],
+['Mañana','Koh Adang','En barca a la isla de enfrente: playa vacía y subida al mirador de Chado, con vistas a Lipe.','Parque nacional','Chado Cliff Koh Adang',1],
+['Tarde','Playa y masaje','Para recuperarse.','','Sunrise Beach Koh Lipe']],
+tip:'Elegid solo una de las dos. El mirador es empinado: calzado cerrado y agua.'},
+12:{w:'Mar',t:'Último día de isla',d:'Koh Lipe',v:[
+['Mañana','La playa que más os haya gustado','Último snorkel.','','Koh Lipe'],
+['Tarde','Compras en Walking Street','Y confirmad el traslado a Hat Yai.','','Walking Street Koh Lipe'],
+['18:00','Atardecer de despedida','En Sunset Beach.','','Sunset Beach Koh Lipe']],
+tip:'No buceéis hoy: mañana voláis y hay que dejar al menos 18–24 horas.'},
+13:{w:'Mié',t:'Vuelta a Bangkok',d:'Bangkok, junto al río',v:[
+['Mañana','Lancha y furgoneta','De Lipe al aeropuerto de Hat Yai, unas 3 h 30.','Hora según la reserva','Hat Yai Airport'],
+['Tarde','Vuelo a Bangkok','Dejad margen: el mar puede retrasar la lancha.','','Bangkok'],
+['20:00','Cena junto al río','Con Wat Arun iluminado, si llegáis a tiempo.','','Tha Tien Bangkok river restaurants']],
+tip:'Esta noche decidís el plan de mañana: Ayutthaya o Bangkok tranquilo.'},
+14:{w:'Jue',t:'Ayutthaya o Bangkok tranquilo',d:'Bangkok, junto al río',v:[
+'Plan A: Ayutthaya',
+['7:00','Tren a Ayutthaya','Desde Krung Thep Aphiwat (Bang Sue), entre 1 h y 2 h según el tren.','','Krung Thep Aphiwat Central Terminal'],
+['9:00','Wat Mahathat','La cabeza de Buda entre raíces. Moveos en tuk-tuk por horas.','Unos 50 THB','Wat Mahathat Ayutthaya'],
+['10:15','Wat Phra Si Sanphet','Las tres estupas del antiguo palacio.','Unos 50 THB','Wat Phra Si Sanphet'],
+['11:30','Wat Chaiwatthanaram','El más bonito, junto al río. Después, comida y tren de vuelta.','Unos 50 THB','Wat Chaiwatthanaram'],
+['17:30','Masaje','De vuelta en Bangkok.','','Thai massage riverside Bangkok'],
+'Plan B: Bangkok tranquilo',
+['10:30','Casa de Jim Thompson','Casa tradicional de teca y seda tailandesa.','Comprobad el horario','Jim Thompson House Bangkok'],
+['13:00','ICONSIAM','Comida y artesanía en SookSiam, el mercado interior.','Gratis','ICONSIAM Bangkok'],
+['16:00','Masaje de despedida','Y atardecer en el río.','','Thai massage riverside Bangkok']],
+tip:'Para Ayutthaya, hombros y rodillas cubiertos, agua y sombrero.'},
+15:{w:'Vie',t:'Vuelta a casa',d:'Avión',v:[
+['9:00','Pak Khlong Talat','El mercado de las flores, cerca del río.','Gratis','Pak Khlong Talat Bangkok',1],
+['11:00','Últimas compras y maletas','Preguntad en el hotel si guardan el equipaje.','',''],
+['14:00','Al aeropuerto','Grab o tren a Suvarnabhumi.','','Suvarnabhumi Airport'],
+['15:30','En el aeropuerto','Facturación de Iberojet.','','Suvarnabhumi Airport'],
+['18:35','Vuelo a Madrid','E9-846. Llegada el sábado 16 a las 02:25.','','']],
+tip:'Gastad los baht que os queden.'}};
+let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
+const x=D[n],$=i=>document.getElementById(i),map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
+document.title='Día '+n+': '+x.t;$('h').textContent=x.t;$('s').textContent=x.w+' '+n+' de enero · '+(n===15?'Dormís en el avión':'Dormís en: '+x.d);
+$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
+let html='',open=false;
+for(const v of x.v){
+  if(typeof v==='string'){html+=(open?'</ol>':'')+'<h2>'+v+'</h2><ol>';open=true;continue}
+  if(!open){html+='<ol>';open=true}
+  html+='<li class="v"><div class="t">'+v[0]+'</div><div><h3>'+v[1]+(v[5]?'<span class="o">Opcional</span>':'')+'</h3><p>'+v[2]+'</p>'+(v[3]?'<p class="i">'+v[3]+'</p>':'')+(v[4]?'<a class="m" href="'+map(v[4])+'">Ver en el mapa</a>':'')+'</div></li>';
+}
+$('m').innerHTML=html+'</ol><p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'">Día '+(n+1)+' →</a>':'')+'</div>';
+const c=document.querySelector('[aria-current]');$('n').scrollLeft=c.offsetLeft-$('n').clientWidth/2;
+</script>
+</body>
+</html>
