@@ -238,7 +238,7 @@ const DAYS=[
 ['2027-01-09','Sáb','9','Koh Kradan','Kradan y snorkel',['Opción A: Koh Kradan, Koh Ngai y Koh Cheuk en barca','Opción B: playa en Koh Mook'],'Koh Mook'],
 ['2027-01-10','Dom','10','Hat Chao Mai National Park','Manglares y cueva',['Opción A: kayak entre manglares y cueva en Hat Chao Mai','Opción B: Koh Libong y sus dugongos','Opción C: playa y masaje'],'Koh Mook'],
 ['2027-01-11','Lun','11','Emerald Cave, Koh Mook','Cueva Esmeralda y playa',['Opción A: Cueva Esmeralda a primera hora y tarde de playa','Opción B: último día de playa'],'Koh Mook'],
-['2027-01-12','Mar','12','Trang Airport','Vuelta a Bangkok',['Mañana de playa','Barca y furgoneta al aeropuerto de Trang, a las 12:45 o 14:45','Vuelo FD3246 de Trang (18:40) a Bangkok Don Mueang (20:05)'],'Bangkok'],
+['2027-01-12','Mar','12','Trang Airport','Vuelta a Bangkok',['Mañana de playa','Barca y furgoneta al aeropuerto de Trang a las 12:45','Vuelo FD3246 de Trang (18:40) a Bangkok Don Mueang (20:05)'],'Bangkok'],
 ['2027-01-13','Mié','13','Bangkok','Bangkok tranquilo o Ayutthaya',['Plan A: casa de Jim Thompson, ICONSIAM y masaje','Plan B: excursión a Ayutthaya en tren'],'Bangkok'],
 ['2027-01-14','Jue','14','Bangkok','Ayutthaya o Bangkok tranquilo',['Plan A: excursión a Ayutthaya en tren','Plan B: casa de Jim Thompson, ICONSIAM y masaje'],'Bangkok'],
 ['2027-01-15','Vie','15','Bangkok','Vuelta a casa',['Mañana tranquila y últimas compras','En el aeropuerto hacia las 15:30','Vuelo E9-846 a las 18:35'],'Avión']
@@ -248,13 +248,13 @@ const STOPS=[
 ['Bangkok','#86366f',[1,2],['air'],'Madrid → Bangkok','Jue 31 dic, 21:45 → vie 1 ene, 15:30 · Iberojet E9-845, tarifa Basic','2 noches','MIDO Hotel',1,['Entrada de 14:00 a 00:00; salida hasta las 12:00','Con desayuno; se paga en el hotel','222 Thanon Pradiphat · BTS Saphan Khwai','<a href="tel:+6622794561">+66 2 279 4561</a>']],
 ['Koh Lanta','#0a6670',[3,4,5,6],['air','car'],'Bangkok → Krabi → Koh Lanta','3 ene · VietJet VZ342, 14:25 → 15:55, solo 5 kg de mano · después, coche y ferri (2–3 h)','4 noches','Lanta Nature House',1,['Entrada de 13:00 a 22:00; salida hasta las 11:30','Sin desayuno; 10.440 THB, se paga en el hotel','Dos reservas (3–6 y 6–7): pedid la misma habitación','Cancelación gratis hasta el 26 y el 29 de diciembre','<a href="tel:+66968193941">+66 96 819 3941</a>']],
 ['Koh Mook','#a8431a',[7,8,9,10,11],['boat'],'Koh Lanta → Koh Mook','7 ene · lancha desde Saladan a las 10:30 o 12:30, 50 min · 900 THB por persona','5 noches','Happy Time Bungalow','Falta del 9 al 12',['Reservado del 7 al 9: ya pagado, 89,07 €, y no se puede cancelar','Por reservar del 9 al 12 (3 noches): pedid la misma habitación','Entrada de 14:00 a 20:00; salida hasta las 11:00','Con desayuno','<a href="tel:+66616399910">+66 61 639 9910</a>']],
-['Bangkok','#86366f',[12,13,14,15],['boat','car','air'],'Koh Mook → Trang → Bangkok','12 ene · barca y furgoneta a las 12:45 o 14:45 (unas 2 h), 455 THB por persona · AirAsia FD3246, 18:40 → 20:05 en Don Mueang','3 noches','Hotel',0,['Mejor junto al río: os movéis en barco, sin atascos']],
+['Bangkok','#86366f',[12,13,14,15],['boat','car','air'],'Koh Mook → Trang → Bangkok','12 ene · barca y furgoneta a las 12:45 (unas 2 h), 455 THB por persona · AirAsia FD3246, 18:40 → 20:05 en Don Mueang','3 noches','Hotel',0,['Mejor junto al río: os movéis en barco, sin atascos']],
 ['Madrid','',[],['air'],'Bangkok → Madrid','Vie 15 ene, 18:35 → sáb 16 ene, 02:25 · Iberojet E9-846, tarifa Basic','']
 ];
 const GRP=[['ya','Esta semana','lo que antes se llena'],['dic','Antes del 15 de diciembre',''],['fin','La última semana','del 24 al 31 de diciembre']];
 const RES=[
 ['h-mook','ya','Alojamiento en Koh Mook, 7–9 ene (2 noches): Happy Time Bungalow',''],
-['h-mook2','ya','Alojamiento en Koh Mook, 9–12 ene (3 noches)','Happy Time Bungalow; pedid la misma habitación.'],
+['h-mook2','ya','Koh Mook, 9–12 ene (3 noches): lo más urgente','Happy Time Bungalow; pedid la misma habitación.'],
 ['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene, 14:25: confirmado','VietJet VZ342.'],
 ['v-tst','ya','Vuelo Trang → Bangkok, 12 ene, 18:40: confirmado','AirAsia FD3246.'],
 ['l-mook','ya','Lancha Lanta → Koh Mook, 7 ene, 10:30','900 THB por persona. En 12go.asia o con el operador.'],
@@ -265,7 +265,7 @@ const RES=[
 ['t-lanta','dic','Traslado aeropuerto de Krabi → Koh Lanta, 3 ene','Furgoneta compartida o taxi privado.'],
 ['h-bkk1','dic','Hotel en Bangkok, 1–3 ene (2 noches): MIDO Hotel',''],
 ['h-bkk2','dic','Hotel en Bangkok, 12–15 ene (3 noches)','Junto al río; el vuelo sale el 15 a las 18:35 de Suvarnabhumi.'],
-['traslado','dic','Traslado Koh Mook → aeropuerto de Trang, 12 ene','Barca y furgoneta, 455 THB por persona. Sale a las 12:45 o 14:45.'],
+['traslado','dic','Traslado Koh Mook → aeropuerto de Trang, 12 ene, 12:45','Barca y furgoneta, 455 THB por persona (12 €).'],
 ['asientos','dic','Asientos juntas en Iberojet','Tarifa Basic: van sin asignar.'],
 ['equipaje','dic','Revisar el equipaje de la tarifa Basic','Y añadir maleta facturada si hace falta.'],
 ['tarjeta','fin','Tarjeta sin comisiones (Wise, Revolut o similar)',''],
@@ -288,11 +288,11 @@ function renderStatic(){
   $('#count').textContent=toGo>1?'Faltan '+toGo+' días para volar':toGo===1?'¡Volamos mañana!':toGo===0?'¡Hoy volamos! 21:45 desde Barajas':now<='2027-01-15'?'Día '+(dayDiff('2027-01-01',now)+1)+' de 15':'Viaje terminado';
   const t=DAYS.find(d=>d[0]===now);
   const box=$('#todayBox');
-  if(t){box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'">Ver el día completo</a></div>'}
+  if(t){box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=18">Ver el día completo</a></div>'}
   const IC={air:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',boat:'<path d="M2 15h20l-3.5 6h-13zM11 2v11H4zM13 5l6 8h-6z"/>',car:'<path d="M5 6h14l3 6v6h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-6zm1.3 2-1.8 4h15l-1.8-4z"/>'};
   const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
   $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
-    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'"'+(d[0]===now?' aria-current="date"':'')+'><b>'+d[1]+' '+d[2]+' ene</b><br>'+d[4]+'</a>').join('')+'</div></section>':'')).join('');
+    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=18"'+(d[0]===now?' aria-current="date"':'')+'><b>'+d[1]+' '+d[2]+' ene</b><br>'+d[4]+'</a>').join('')+'</div></section>':'')).join('');
   euros($('#dayGrid'));
 }
 function renderChecks(){
