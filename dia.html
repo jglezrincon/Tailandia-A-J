@@ -192,6 +192,11 @@ const E={
 6:[['Desayuno',[...LN,GAL]],['Comida',[PAD,MIA]],['Cena',[APS,SEA,JAI,NHC]],['Más planes',[BAT,COC,MAS,ANI]]],
 7:[['Desayuno antes de la lancha',[...LN,['Zente Cafe','Cerca de Saladan, si os recogen pronto.','Desde las 7:30 · Unos 150–250 THB por persona','Zente cafe Koh Lanta']]]]
 };
+// Masajes, por calidad-precio
+const ML=[['By The Sea Massage (el mejor situado)','Frente al mar, a un paseo del hotel. De aceite, con el sonido de las olas.','9:00–21:00 · Unos 400–700 THB la hora','By The Sea Massage Koh Lanta'],['Faikham (el mejor valorado)','Camillas cómodas y muy limpio, en Klong Khong. Hay que ir en taxi.','9:00–22:30 · Unos 300–500 THB la hora, más el taxi','Faikham Lanta Traditional Thai Massage']];
+E[1].splice(1,0,['Masajes',[['Relax Thai Massage 2 (calidad-precio)','En la calle del hotel y el que cierra más tarde: el más seguro si llegáis con retraso. Pactad antes el precio.','11:00–23:00 · Unos 300–500 THB la hora','Relax Thai Massage 2 Pradiphat Bangkok'],['Sol Massage (más cuidado)','También en la calle del hotel. Mejor reservar.','10:00–22:00 · Unos 400–900 THB la hora','Sol Massage 227 Pradiphat Road Bangkok']]]);
+E[2].splice(1,0,['Masajes',[['KLAI Thai Spa (calidad-precio)','En Chinatown, antes de cenar. Masaje tailandés.','12:00–22:00 · 600 THB la hora, 900 THB los 90 min','KLAI Thai Spa Phat Sai Road Bangkok'],['Escuela de masaje de Wat Pho','Dentro del templo: lo más barato y auténtico. Sin reserva, puede haber cola.','Horario del templo · Unos 420 THB la hora','Wat Pho Thai Massage School'],['Wanpho Massage','Junto a Wat Pho, limpio y muy bien valorado.','10:00–19:00 · Unos 400–700 THB la hora','Wanpho Massage Wellness Bangkok'],['An Jing','Cerca de Chinatown; bueno para pies cansados.','11:00–22:00 · Desde 600 THB los pies y 900 THB el de aceite','An Jing Thai Massage Yaowarat']]]);
+for(const k of [4,5,6]){const m=E[k].find(g=>g[0]==='Más planes');m[1]=m[1].filter(q=>q!==MAS);E[k].splice(-1,0,['Masajes',ML])}
 let S={};try{S=JSON.parse(localStorage.getItem('tailandia27-elegido')||'{}')||{}}catch(e){}
 let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
 const x=D[n],$=i=>document.getElementById(i),map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
