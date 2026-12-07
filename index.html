@@ -71,6 +71,14 @@ td.nw{white-space:nowrap}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px 36px}
 .cols ul{padding-left:18px;margin:6px 0}
 footer{font-size:14px;color:var(--soft)}
+.stop{background:var(--k);color:#fff;border-radius:18px;padding:16px}
+.stop h3{font-size:23px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.stop h3 small{font:400 15px Sarabun,sans-serif}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,135px),1fr));gap:10px}
+.tiles a{background:rgba(0,0,0,.22);color:#fff;text-decoration:none;border-radius:12px;padding:11px 13px;line-height:1.3;min-height:64px}
+.tiles a:hover,.tiles a:focus-visible,.tiles a[aria-current]{background:#fff;color:var(--k)}
+.leg{display:flex;align-items:center;gap:14px;margin-left:28px;padding:16px 0 16px 20px;border-left:3px dashed var(--coral)}
+.leg .ics{display:flex;gap:5px;color:var(--coral);flex:none}.leg span{display:block;font-size:15px;color:var(--soft)}
+.leg b{line-height:1.3;display:block}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:start}
 .mapfig{max-width:440px}.mapfig svg{width:100%;height:auto;display:block;border-radius:16px}
 .m-sea{fill:light-dark(#cfe9ea,#0a2c33)}.m-land{fill:light-dark(#efe4cf,#16383f);stroke:light-dark(#d6c7a8,#24525a);stroke-width:1}
@@ -137,12 +145,9 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
 <main data-k>
   <section class="band" id="hoy"><div class="wrap">
     <h2>Cada día, su página</h2>
-    <div id="dayGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:28px"></div>
+    <div id="dayGrid" style="margin-bottom:28px"></div>
     <div class="today" id="todayBox"></div>
-    <ul class="route" style="margin-top:22px">
-      <li>Bangkok<small>2 noches</small></li><li>Koh Lanta<small>4</small></li><li>Koh Kradan<small>2</small></li><li>Koh Lipe<small>4</small></li><li>Bangkok<small>2</small></li>
-    </ul>
-  </div></section>
+    </div></section>
   <section class="band" id="mapa" style="padding-top:0"><div class="wrap">
     <h2>La ruta en el mapa</h2>
     <div class="mapgrid">
@@ -159,12 +164,12 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <path class="m-road" d="M79 388L93 415"/>
         <path class="m-boat" d="M93 415Q104 420 105 431"/><path class="m-boat" d="M105 431Q88 460 108 481"/><path class="m-boat" d="M108 481Q150 476 178 450"/>
         <circle class="m-land" cx="105" cy="431" r="3.5"/>
-        <g class="m-pin"><circle cx="180" cy="45" r="8"/><text x="180" y="49">1</text></g><text class="m-lbl" x="192" y="49">Bangkok</text>
+        <g class="m-pin"><circle cx="180" cy="45" r="8" style="fill:#86366f"/><text x="180" y="49">1</text></g><text class="m-lbl" x="192" y="49">Bangkok</text>
         <g class="m-pin m-small"><circle cx="79" cy="388" r="5"/></g><text class="m-lbl m-dim" x="87" y="385">Krabi</text>
-        <g class="m-pin"><circle cx="93" cy="415" r="8"/><text x="93" y="419">2</text></g><text class="m-lbl" x="83" y="420" text-anchor="end">Koh Lanta</text>
-        <g class="m-pin"><circle cx="105" cy="431" r="8"/><text x="105" y="435">3</text></g><text class="m-lbl" x="117" y="433">Koh Kradan</text>
-        <g class="m-pin"><circle cx="108" cy="481" r="8"/><text x="108" y="485">4</text></g><text class="m-lbl" x="96" y="502" text-anchor="end">Koh Lipe</text>
-        <g class="m-pin"><circle cx="178" cy="450" r="8"/><text x="178" y="454">5</text></g><text class="m-lbl" x="190" y="440">Hat Yai</text>
+        <g class="m-pin"><circle cx="93" cy="415" r="8" style="fill:#0a6670"/><text x="93" y="419">2</text></g><text class="m-lbl" x="83" y="420" text-anchor="end">Koh Lanta</text>
+        <g class="m-pin"><circle cx="105" cy="431" r="8" style="fill:#a8431a"/><text x="105" y="435">3</text></g><text class="m-lbl" x="117" y="433">Koh Kradan</text>
+        <g class="m-pin"><circle cx="108" cy="481" r="8" style="fill:#2455a4"/><text x="108" y="485">4</text></g><text class="m-lbl" x="96" y="502" text-anchor="end">Koh Lipe</text>
+        <g class="m-pin"><circle cx="178" cy="450" r="8" style="fill:#4a5560"/><text x="178" y="454">5</text></g><text class="m-lbl" x="190" y="440">Hat Yai</text>
       </svg></div>
       <div>
         <ol class="legs">
@@ -289,6 +294,15 @@ const DAYS=[
 ['2027-01-14','Jue','14','Bangkok','Ayutthaya o Bangkok tranquilo',['Plan A: excursión a Ayutthaya en tren','Plan B: casa de Jim Thompson, ICONSIAM y masaje'],'Bangkok'],
 ['2027-01-15','Vie','15','Bangkok','Vuelta a casa',['Mañana tranquila y últimas compras','En el aeropuerto hacia las 15:30','Vuelo E9-846 a las 18:35'],'Avión']
 ];
+// parada, color, días, iconos del trayecto de llegada, trayecto, detalle, noches
+const STOPS=[
+['Bangkok','#86366f',[1,2],['air'],'Madrid → Bangkok','31 dic, 21:45 · llegada el 1 ene, 15:30','2 noches'],
+['Koh Lanta','#0a6670',[3,4,5,6],['air','car'],'Bangkok → Krabi → Koh Lanta','3 ene · vuelo a las 14:25, coche y ferri','4 noches'],
+['Koh Kradan','#a8431a',[7,8],['boat'],'Koh Lanta → Koh Kradan','7 ene · lancha','2 noches'],
+['Koh Lipe','#2455a4',[9,10,11,12],['boat'],'Koh Kradan → Koh Lipe','9 ene · lancha, 2–3 h','4 noches'],
+['Bangkok','#86366f',[13,14,15],['boat','car','air'],'Koh Lipe → Hat Yai → Bangkok','13 ene · lancha, furgoneta y vuelo','2 noches'],
+['Madrid','',[],['air'],'Bangkok → Madrid','15 ene, 18:35 · llegada el 16, 02:25','']
+];
 const TRANS=[
 ['3 ene','Bangkok → Krabi','Avión','14:25–15:55','VietJet VZ342 desde Suvarnabhumi (BKK), confirmado. 92,07 € por persona. Sin maleta facturada'],
 ['3 ene','Aeropuerto de Krabi → Koh Lanta','Furgoneta o taxi','2–3 h','Incluye un cruce corto en ferri'],
@@ -339,7 +353,10 @@ function renderStatic(){
   if(t){box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'">Ver el día completo</a></div>'}
   else if(now<'2027-01-01'){const n=RES.filter(r=>!state.done[r[0]]).length;box.innerHTML='<div class="lbl">Antes de salir</div><div class="big">'+(n?'Quedan '+n+' reservas por cerrar':'Todo reservado')+'</div><div>Lo primero: alojamientos en Koh Kradan y Koh Lipe. <a href="#reservas">Ver lo que queda</a></div>'}
   else box.innerHTML='<div class="big">Buen viaje de vuelta</div><div class="lbl">Aterrizáis en Madrid el sábado 16 a las 02:25.</div>';
-  $('#dayGrid').innerHTML=DAYS.map(d=>'<a href="dia.html?d='+d[2]+'" style="display:block;background:var(--sea);color:#fff;text-decoration:none;border-radius:12px;padding:12px 14px;line-height:1.3"><b>'+d[1]+' '+d[2]+' ene</b><br>'+d[4]+'</a>').join('');
+  const IC={air:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',boat:'<path d="M2 15h20l-3.5 6h-13zM11 2v11H4zM13 5l6 8h-6z"/>',car:'<path d="M5 6h14l3 6v6h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-6zm1.3 2-1.8 4h15l-1.8-4z"/>'};
+  const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
+  $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
+    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><div class="tiles">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'"'+(d[0]===now?' aria-current="date"':'')+'><b>'+d[1]+' '+d[2]+' ene</b><br>'+d[4]+'</a>').join('')+'</div></section>':'')).join('');
   $('#days').innerHTML=DAYS.map(d=>'<li class="day'+(d[0]===now?' now':'')+'" id="d'+d[2]+'"><div class="when">'+d[2]+'<span>'+d[1]+' ene</span></div><div><h3><a href="dia.html?d='+d[2]+'">'+d[4]+'</a>'+(d[0]===now?'<span class="tag">Hoy</span>':'')+'</h3><ul>'+d[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="sleep">Dormís en: '+d[6]+' · <a href="'+map(d[3])+'">Mapa</a></div><a href="dia.html?d='+d[2]+'" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Ver el día completo →</a></div></li>').join('');
   $('#trans').innerHTML=TRANS.map(r=>'<tr><td class="nw">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="nw">'+r[3]+'</td><td>'+r[4]+'</td></tr>').join('');
 }

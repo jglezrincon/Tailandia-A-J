@@ -13,9 +13,9 @@ h1,h2,h3{font-family:"Bai Jamjuree",system-ui,sans-serif;line-height:1.12;margin
 a{color:var(--teal)}
 .w{max-width:720px;margin:0 auto;padding:0 20px}
 header{background:linear-gradient(180deg,#0a4b56,var(--sea));color:#f2fbfa;padding:14px 0 28px}
-header a{color:#d5f0ee;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+header a{color:#fff;display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 header h1{font-size:clamp(32px,8vw,46px);margin:8px 0 6px}
-header p{margin:0;color:#c9e8e7}
+header p{margin:0;color:#fff}
 .days{display:flex;gap:6px;overflow-x:auto;padding:10px 20px;max-width:720px;margin:0 auto}
 nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
 .days a{flex:none;min-width:44px;height:44px;display:grid;place-items:center;border-radius:99px;text-decoration:none;font-weight:600;color:var(--ink)}
@@ -215,6 +215,7 @@ for(const k of [4,5,6]){const m=E[k].find(g=>g[0]==='Más planes');m[1]=m[1].fil
 let S={};try{S=JSON.parse(localStorage.getItem('tailandia27-elegido')||'{}')||{}}catch(e){}
 let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
 const x=D[n],$=i=>document.getElementById(i),map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
+const KC=n<3||n>12?'#86366f':n<7?'#0a6670':n<9?'#a8431a':'#2455a4';document.querySelector('header').style.background=KC;document.documentElement.style.setProperty('--sea',KC);
 document.title='Día '+n+': '+x.t;$('h').textContent=x.t;$('s').textContent=x.w+' '+n+' de enero · '+(n===15?'Dormís en el avión':'Dormís en: '+x.d);
 $('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
 const chk=(id,t)=>'<label class="c"><input type="checkbox" data-c="'+id.replace(/"/g,'&quot;')+'"'+((S[n]||[]).includes(id)?' checked':'')+'> '+t+'</label>';
