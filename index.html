@@ -133,9 +133,11 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </svg>
   </div>
 </header>
-<nav data-k><div class="scroll"><a href="#hoy">Hoy</a><a href="#mapa">Ruta</a><a href="#traslados">Traslados</a><a href="#reservas">Por reservar</a><a href="#dormir">Dónde dormir</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#info">Vuelos e info</a></div></nav>
+<nav data-k><div class="scroll"><a href="#hoy">Días</a><a href="#mapa">Ruta</a><a href="#traslados">Traslados</a><a href="#reservas">Por reservar</a><a href="#dormir">Dónde dormir</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#info">Vuelos e info</a></div></nav>
 <main data-k>
   <section class="band" id="hoy"><div class="wrap">
+    <h2>Cada día, su página</h2>
+    <div id="dayGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:28px"></div>
     <div class="today" id="todayBox"></div>
     <ul class="route" style="margin-top:22px">
       <li>Bangkok<small>2 noches</small></li><li>Koh Lanta<small>4</small></li><li>Koh Kradan<small>2</small></li><li>Koh Lipe<small>4</small></li><li>Bangkok<small>2</small></li>
@@ -336,6 +338,7 @@ function renderStatic(){
   if(t){box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'">Ver el día completo</a></div>'}
   else if(now<'2027-01-01'){const n=RES.filter(r=>!state.done[r[0]]).length;box.innerHTML='<div class="lbl">Antes de salir</div><div class="big">'+(n?'Quedan '+n+' reservas por cerrar':'Todo reservado')+'</div><div>Lo primero: alojamientos en Koh Kradan y Koh Lipe. <a href="#reservas">Ver lo que queda</a></div>'}
   else box.innerHTML='<div class="big">Buen viaje de vuelta</div><div class="lbl">Aterrizáis en Madrid el sábado 16 a las 02:25.</div>';
+  $('#dayGrid').innerHTML=DAYS.map(d=>'<a href="dia.html?d='+d[2]+'" style="display:block;background:var(--sea);color:#fff;text-decoration:none;border-radius:12px;padding:12px 14px;line-height:1.3"><b>'+d[1]+' '+d[2]+' ene</b><br>'+d[4]+'</a>').join('');
   $('#days').innerHTML=DAYS.map(d=>'<li class="day'+(d[0]===now?' now':'')+'" id="d'+d[2]+'"><div class="when">'+d[2]+'<span>'+d[1]+' ene</span></div><div><h3><a href="dia.html?d='+d[2]+'">'+d[4]+'</a>'+(d[0]===now?'<span class="tag">Hoy</span>':'')+'</h3><ul>'+d[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="sleep">Dormís en: '+d[6]+' · <a href="'+map(d[3])+'">Mapa</a></div><a href="dia.html?d='+d[2]+'" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Ver el día completo →</a></div></li>').join('');
   $('#trans').innerHTML=TRANS.map(r=>'<tr><td class="nw">'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td class="nw">'+r[3]+'</td><td>'+r[4]+'</td></tr>').join('');
 }
