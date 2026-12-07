@@ -239,6 +239,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="tickets">
       <div class="ticket"><div class="lbl">Ida · Iberojet E9-845 · tarifa Basic</div><div class="big">MAD → BKK</div>
         <div class="row"><span>Jue 31 dic, 21:45</span><span>Vie 1 ene, 15:30</span></div><div class="lbl">11 h 45 min</div></div>
+      <div class="ticket"><div class="lbl">VietJet VZ342 · tarifa Eco · pendiente de confirmar</div><div class="big">BKK → KBV</div>
+        <div class="row"><span>Dom 3 ene, 14:25</span><span>Dom 3 ene, 15:55</span></div><div class="lbl">1 h 30 min · solo equipaje de mano, 5 kg por persona</div></div>
       <div class="ticket"><div class="lbl">Vuelta · Iberojet E9-846 · tarifa Basic</div><div class="big">BKK → MAD</div>
         <div class="row"><span>Vie 15 ene, 18:35</span><span>Sáb 16 ene, 02:25</span></div><div class="lbl">13 h 50 min</div></div>
     </div>
@@ -271,7 +273,7 @@ const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompone
 const DAYS=[
 ['2027-01-01','Vie','1','MIDO Hotel, Pradiphat Road, Bangkok','Llegada',['Aterrizaje a las 15:30 en Suvarnabhumi','Tren a Phaya Thai y BTS a Saphan Khwai, o Grab directo al hotel','Cena tranquila y a dormir pronto'],'MIDO Hotel, Bangkok'],
 ['2027-01-02','Sáb','2','Wat Pho, Bangkok','Templos, río y Chinatown',['Wat Pho y, cruzando en barca, Wat Arun','Opcional: paseo por Talat Noi','Por la noche, comida callejera en Chinatown (Yaowarat)'],'MIDO Hotel, Bangkok'],
-['2027-01-03','Dom','3','Chatuchak Weekend Market, Bangkok','Chatuchak y vuelo a Krabi',['Mercado de Chatuchak de 9:00 a 11:00','Maletas antes de las 12:00 y al aeropuerto','Vuelo a Krabi por la tarde: aterrizad antes de las 17:30','Coche a Koh Lanta (2–3 h); el último ferri sale a las 22:00'],'Koh Lanta'],
+['2027-01-03','Dom','3','Chatuchak Weekend Market, Bangkok','Chatuchak y vuelo a Krabi',['Mercado de Chatuchak de 9:00 a 11:00','Maletas antes de las 12:00 y al aeropuerto','Vuelo VZ342 de Suvarnabhumi (14:25) a Krabi (15:55)','Coche a Koh Lanta (2–3 h); el último ferri sale a las 22:00'],'Koh Lanta'],
 ['2027-01-04','Lun','4','Kantiang Bay, Koh Lanta','Playa',['Día de no hacer nada en Kantiang o Klong Nin'],'Koh Lanta'],
 ['2027-01-05','Mar','5','Lanta Old Town','Old Town',['Casas sobre pilotes, batik y joyería hecha a mano','Hammock House: hamacas de la tribu Mlabri','Tuk-tuk o taxi; mejor por la tarde'],'Koh Lanta'],
 ['2027-01-06','Mié','6','Klong Nin Beach, Koh Lanta','Playa y libro',['Playa, siesta y atardecer en la costa oeste','Opcional: día de snorkel en Koh Rok (excursión de día entero)'],'Koh Lanta'],
@@ -286,7 +288,7 @@ const DAYS=[
 ['2027-01-15','Vie','15','Bangkok','Vuelta a casa',['Mañana tranquila y últimas compras','En el aeropuerto hacia las 15:30','Vuelo E9-846 a las 18:35'],'Avión']
 ];
 const TRANS=[
-['3 ene','Bangkok → Krabi','Avión','1 h 20 aprox.','Por la tarde, aterrizando antes de las 17:30; mirad si sale de BKK o DMK'],
+['3 ene','Bangkok → Krabi','Avión','14:25–15:55','VietJet VZ342 desde Suvarnabhumi (BKK); pendiente de confirmar. Sin maleta facturada'],
 ['3 ene','Aeropuerto de Krabi → Koh Lanta','Furgoneta o taxi','2–3 h','Incluye un cruce corto en ferri'],
 ['7 ene','Koh Lanta → Koh Kradan','Lancha rápida','corto','La lancha Lanta–Lipe para en Kradan; solo en temporada alta'],
 ['9 ene','Koh Kradan → Koh Lipe','Lancha rápida','unas 2–3 h','Sale por la mañana; solo en temporada alta'],
@@ -298,10 +300,11 @@ const GRP=[['ya','Esta semana','lo que antes se llena'],['dic','Antes del 15 de 
 const RES=[
 ['h-kradan','ya','Alojamiento en Koh Kradan, 7–9 ene (2 noches)','Hay muy pocos alojamientos: se llenan antes que nada.'],
 ['h-lipe','ya','Alojamiento en Koh Lipe, 9–13 ene (4 noches)','Mejor en Sunrise Beach.'],
-['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene (primera hora de la tarde)','Mirad si sale de Suvarnabhumi (BKK) o de Don Mueang (DMK).'],
+['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene, 14:25: pendiente de confirmar','VietJet VZ342, ya pedido en Booking. Marcadlo cuando llegue el email de confirmación.'],
 ['v-hdy','ya','Vuelo Hat Yai → Bangkok, 13 ene por la tarde','Que deje margen tras la lancha y la furgoneta (unas 3 h 30).'],
 ['l-kradan','ya','Lancha Lanta → Kradan, 7 ene','En 12go.asia o con el operador.'],
 ['l-lipe','ya','Lancha Kradan → Lipe, 9 ene','Igual: 12go.asia o el operador.'],
+['m-kbv','ya','Maleta facturada para el vuelo a Krabi','La tarifa Eco solo incluye equipaje de mano de 5 kg por persona.'],
 ['seguro','ya','Seguro de viaje con cobertura de buceo',''],
 ['h-lanta','dic','Alojamiento en Koh Lanta, 3–7 ene (4 noches)','Kantiang o Klong Nin.'],
 ['t-lanta','dic','Traslado aeropuerto de Krabi → Koh Lanta, 3 ene','Furgoneta compartida o taxi privado.'],
