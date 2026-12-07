@@ -153,25 +153,25 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <h2>Resumen del viaje</h2>
     <div class="today" id="todayBox" hidden></div>
     <div class="sum"><div id="dayGrid"></div>
-    <aside id="mapa"><h2>Mapa</h2><div class="mapfig"><svg viewBox="0 0 300 510" role="img" aria-label="Mapa del sur de Tailandia con la ruta Bangkok, Koh Lanta, Koh Mook, Koh Lipe, Hat Yai y vuelta a Bangkok">
+    <aside id="mapa"><h2>Mapa</h2><div class="mapfig"><svg viewBox="0 0 300 510" role="img" aria-label="Mapa del sur de Tailandia con la ruta Bangkok, Koh Lanta, Koh Mook, Koh Lipe, Trang y vuelta a Bangkok">
         <rect width="300" height="510" class="m-sea"/>
         <path class="m-land" d="M0 0H300V126L288 138L240 111L207 108L204 72L186 60L150 63L147 102L141 150L120 198L102 240L105 270L114 315L144 315L153 354L168 378L174 414L186 438L210 456L246 459L276 495L300 504V510H165L156 483L141 459L126 441L114 423L102 405L87 390L75 375L57 372L48 354L45 330L57 282L66 246L72 198L66 150L42 90L24 30L15 0Z"/>
         <ellipse class="m-land" cx="51" cy="393" rx="5" ry="9"/><ellipse class="m-land" cx="150" cy="300" rx="6" ry="5"/>
         <ellipse class="m-land" cx="93" cy="415" rx="4" ry="11"/><circle class="m-land" cx="108" cy="481" r="3.5"/><circle class="m-land" cx="99" cy="478" r="4"/>
-        <text class="m-sealbl" x="10" y="445">Mar de</text><text class="m-sealbl" x="10" y="459">Andamán</text>
+        <text class="m-sealbl" x="8" y="468">Mar de</text><text class="m-sealbl" x="8" y="482">Andamán</text>
         <text class="m-sealbl" x="200" y="230">Golfo de</text><text class="m-sealbl" x="200" y="244">Tailandia</text>
         <text class="m-ctx" x="30" y="408">Phuket</text><text class="m-ctx" x="158" y="296">Samui</text>
         <path class="m-air" d="M180 45Q50 170 79 388"/>
-        <path class="m-air" d="M178 450Q275 260 180 45"/>
+        <path class="m-air" d="M131 414Q230 250 180 45"/>
         <path class="m-road" d="M79 388L93 415"/>
-        <path class="m-boat" d="M93 415Q104 420 105 431"/><path class="m-boat" d="M105 431Q88 460 108 481"/><path class="m-boat" d="M108 481Q150 476 178 450"/>
+        <path class="m-boat" d="M93 415Q104 420 105 431"/><path class="m-boat" d="M105 431Q88 460 108 481"/><path class="m-boat" d="M108 481Q126 474 133 458"/><path class="m-road" d="M133 458L131 414"/>
         <circle class="m-land" cx="105" cy="431" r="3.5"/>
         <g class="m-pin"><circle cx="180" cy="45" r="8" style="fill:#86366f"/><text x="180" y="49">1</text></g><text class="m-lbl" x="192" y="49">Bangkok</text>
         <g class="m-pin m-small"><circle cx="79" cy="388" r="5"/></g><text class="m-lbl m-dim" x="87" y="385">Krabi</text>
         <g class="m-pin"><circle cx="93" cy="415" r="8" style="fill:#0a6670"/><text x="93" y="419">2</text></g><text class="m-lbl" x="83" y="420" text-anchor="end">Koh Lanta</text>
-        <g class="m-pin"><circle cx="105" cy="431" r="8" style="fill:#a8431a"/><text x="105" y="435">3</text></g><text class="m-lbl" x="117" y="433">Koh Mook</text>
+        <g class="m-pin"><circle cx="105" cy="431" r="8" style="fill:#a8431a"/><text x="105" y="435">3</text></g><text class="m-lbl" x="93" y="440" text-anchor="end">Koh Mook</text>
         <g class="m-pin"><circle cx="108" cy="481" r="8" style="fill:#2455a4"/><text x="108" y="485">4</text></g><text class="m-lbl" x="96" y="502" text-anchor="end">Koh Lipe</text>
-        <g class="m-pin"><circle cx="178" cy="450" r="8" style="fill:#4a5560"/><text x="178" y="454">5</text></g><text class="m-lbl" x="190" y="440">Hat Yai</text>
+        <g class="m-pin"><circle cx="131" cy="414" r="8" style="fill:#4a5560"/><text x="131" y="418">5</text></g><text class="m-lbl" x="143" y="418">Trang</text>
       </svg></div><div class="key"><span><i class="k-air"></i>Avión</span><span><i class="k-road"></i>Carretera</span><span><i class="k-boat"></i>Barco</span></div></aside></div>
   </div></section>
   <section class="band" id="reservas"><div class="wrap">
@@ -237,10 +237,10 @@ const DAYS=[
 ['2027-01-07','Jue','7','Kohmook Happy Time Bungalow, Koh Mook','Lancha a Koh Mook',['Lancha desde Saladan a las 10:30','Playa de Sivalai y pueblo de pescadores','Atardecer en la playa de Charlie'],'Happy Time Bungalow, Koh Mook'],
 ['2027-01-08','Vie','8','Emerald Cave, Koh Mook','Cueva Esmeralda y Kradan',['Opción A: Cueva Esmeralda y Koh Kradan en barca','Opción B: playa y hamaca en Koh Mook'],'Happy Time Bungalow, Koh Mook'],
 ['2027-01-09','Sáb','9','Koh Lipe','Lancha a Koh Lipe',['Lancha desde Koh Mook a las 11:20 o 13:20, unas 2 h','Llegada a Pattaya Beach: calzado que se pueda mojar'],'Koh Lipe'],
-['2027-01-10','Dom','10','Sunrise Beach, Koh Lipe','Snorkel desde la orilla',['Arrecife frente a Sunrise Beach, sin barco','Entrada al parque nacional: 200 THB'],'Koh Lipe'],
-['2027-01-11','Lun','11','Koh Adang','Buceo o playa',['Si apetece, una salida de buceo temprano (mar más tranquilo)','Si no, playa y libro'],'Koh Lipe'],
-['2027-01-12','Mar','12','Koh Lipe','Último día de isla',['Playa y atardecer','Confirmad el traslado de mañana'],'Koh Lipe'],
-['2027-01-13','Mié','13','Hat Yai Airport','Vuelta a Bangkok',['Lancha + furgoneta al aeropuerto de Hat Yai (unas 3 h 30)','Vuelo Hat Yai → Bangkok por la tarde','Cena junto al río'],'Bangkok'],
+['2027-01-10','Dom','10','Sunrise Beach, Koh Lipe','Snorkel, buceo o Koh Adang',['Opción A: snorkel en Sunrise Beach','Opción B: salida de buceo','Opción C: Koh Adang y su mirador'],'Koh Lipe'],
+['2027-01-11','Lun','11','Koh Lipe','Último día de isla',['Opción A: playa, compras y atardecer','Opción B: buceo o Koh Adang, si no fuisteis el 10'],'Koh Lipe'],
+['2027-01-12','Mar','12','Trang Airport','Vuelta a Bangkok',['Lancha y furgoneta de Lipe al aeropuerto de Trang, a las 9:30','Vuelo FD3246 de Trang (18:40) a Bangkok Don Mueang (20:05)'],'Bangkok'],
+['2027-01-13','Mié','13','Bangkok','Bangkok tranquilo o Ayutthaya',['Plan A: casa de Jim Thompson, ICONSIAM y masaje','Plan B: excursión a Ayutthaya en tren'],'Bangkok'],
 ['2027-01-14','Jue','14','Bangkok','Ayutthaya o Bangkok tranquilo',['Plan A: excursión a Ayutthaya en tren','Plan B: casa de Jim Thompson, ICONSIAM y masaje'],'Bangkok'],
 ['2027-01-15','Vie','15','Bangkok','Vuelta a casa',['Mañana tranquila y últimas compras','En el aeropuerto hacia las 15:30','Vuelo E9-846 a las 18:35'],'Avión']
 ];
@@ -249,16 +249,16 @@ const STOPS=[
 ['Bangkok','#86366f',[1,2],['air'],'Madrid → Bangkok','Jue 31 dic, 21:45 → vie 1 ene, 15:30 · Iberojet E9-845, tarifa Basic','2 noches','MIDO Hotel',1,['Entrada de 14:00 a 00:00; salida hasta las 12:00','Con desayuno; se paga en el hotel','222 Thanon Pradiphat · BTS Saphan Khwai','<a href="tel:+6622794561">+66 2 279 4561</a>']],
 ['Koh Lanta','#0a6670',[3,4,5,6],['air','car'],'Bangkok → Krabi → Koh Lanta','3 ene · VietJet VZ342, 14:25 → 15:55, solo 5 kg de mano · después, coche y ferri (2–3 h)','4 noches','Lanta Nature House',1,['Entrada de 13:00 a 22:00; salida hasta las 11:30','Sin desayuno; 10.440 THB, se paga en el hotel','Dos reservas (3–6 y 6–7): pedid la misma habitación','Cancelación gratis hasta el 26 y el 29 de diciembre','<a href="tel:+66968193941">+66 96 819 3941</a>']],
 ['Koh Mook','#a8431a',[7,8],['boat'],'Koh Lanta → Koh Mook','7 ene · lancha desde Saladan a las 10:30 o 12:30, 50 min · 900 THB por persona','2 noches','Happy Time Bungalow',1,['Entrada de 14:00 a 20:00; salida hasta las 11:00','Con desayuno; ya pagado, 89,07 €','No se puede cancelar','<a href="tel:+66616399910">+66 61 639 9910</a>']],
-['Koh Lipe','#2455a4',[9,10,11,12],['boat'],'Koh Mook → Koh Lipe','9 ene · lancha a las 11:20 o 13:20, unas 2 h · 1.400 THB por persona','4 noches','Alojamiento',0,['Mejor en Sunrise Beach: tranquila y con snorkel desde la orilla']],
-['Bangkok','#86366f',[13,14,15],['boat','car','air'],'Koh Lipe → Hat Yai → Bangkok','13 ene · lancha y furgoneta (unas 3 h 30) y vuelo por la tarde','2 noches','Hotel',0,['Mejor junto al río: os movéis en barco, sin atascos']],
+['Koh Lipe','#2455a4',[9,10,11],['boat'],'Koh Mook → Koh Lipe','9 ene · lancha a las 11:20 o 13:20, unas 2 h · 1.400 THB por persona','3 noches','Alojamiento',0,['Mejor en Sunrise Beach: tranquila y con snorkel desde la orilla']],
+['Bangkok','#86366f',[12,13,14,15],['boat','car','air'],'Koh Lipe → Trang → Bangkok','12 ene · lancha y furgoneta a las 9:30 (unas 4 h) · AirAsia FD3246, 18:40 → 20:05 en Don Mueang, pendiente de confirmar','3 noches','Hotel',0,['Mejor junto al río: os movéis en barco, sin atascos']],
 ['Madrid','',[],['air'],'Bangkok → Madrid','Vie 15 ene, 18:35 → sáb 16 ene, 02:25 · Iberojet E9-846, tarifa Basic','']
 ];
 const GRP=[['ya','Esta semana','lo que antes se llena'],['dic','Antes del 15 de diciembre',''],['fin','La última semana','del 24 al 31 de diciembre']];
 const RES=[
 ['h-mook','ya','Alojamiento en Koh Mook, 7–9 ene (2 noches): Happy Time Bungalow',''],
-['h-lipe','ya','Alojamiento en Koh Lipe, 9–13 ene (4 noches)','Mejor en Sunrise Beach.'],
+['h-lipe','ya','Alojamiento en Koh Lipe, 9–12 ene (3 noches)','Mejor en Sunrise Beach.'],
 ['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene, 14:25: confirmado','VietJet VZ342.'],
-['v-hdy','ya','Vuelo Hat Yai → Bangkok, 13 ene por la tarde','Que deje margen tras la lancha y la furgoneta (unas 3 h 30).'],
+['v-tst','ya','Vuelo Trang → Bangkok, 12 ene, 18:40: pendiente de confirmar','AirAsia FD3246, ya pagado. Marcadlo cuando llegue el email.'],
 ['l-mook','ya','Lancha Lanta → Koh Mook, 7 ene, 10:30','900 THB por persona. En 12go.asia o con el operador.'],
 ['l-lipe','ya','Lancha Koh Mook → Lipe, 9 ene, 11:20 o 13:20','1.400 THB por persona. En 12go.asia o con el operador.'],
 ['m-kbv','ya','Maleta facturada para el vuelo a Krabi','La tarifa Eco solo incluye equipaje de mano de 5 kg por persona.'],
@@ -267,8 +267,8 @@ const RES=[
 ['h-lanta','ya','Koh Lanta, noche del 6 al 7 de enero: Lanta Nature House',''],
 ['t-lanta','dic','Traslado aeropuerto de Krabi → Koh Lanta, 3 ene','Furgoneta compartida o taxi privado.'],
 ['h-bkk1','dic','Hotel en Bangkok, 1–3 ene (2 noches): MIDO Hotel',''],
-['h-bkk2','dic','Hotel en Bangkok, 13–15 ene (2 noches)','Junto al río; el vuelo sale el 15 a las 18:35 de Suvarnabhumi.'],
-['traslado','dic','Traslado Lipe → aeropuerto de Hat Yai, 13 ene','Que encaje con la hora del vuelo.'],
+['h-bkk2','dic','Hotel en Bangkok, 12–15 ene (3 noches)','Junto al río; el vuelo sale el 15 a las 18:35 de Suvarnabhumi.'],
+['traslado','dic','Traslado Lipe → aeropuerto de Trang, 12 ene, 9:30','Lancha y furgoneta, unos 800 THB por persona. Pedid que os dejen en el aeropuerto.'],
 ['asientos','dic','Asientos juntas en Iberojet','Tarifa Basic: van sin asignar.'],
 ['equipaje','dic','Revisar el equipaje de la tarifa Basic','Y añadir maleta facturada si hace falta.'],
 ['tarjeta','fin','Tarjeta sin comisiones (Wise, Revolut o similar)',''],
