@@ -207,10 +207,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div></section>
   <section class="band" id="maleta"><div class="wrap">
     <h2>Maleta</h2>
-    <div class="grp">Llevar de casa<small>el vuelo a Krabi solo incluye 5 kg de mano por persona</small></div>
+    <div class="grp">Llevar de casa<small>por persona, solo con equipaje de cabina · lavad la ropa en Lanta y en Koh Mook</small></div>
     <div class="lbl" id="malCount"></div><div class="bar"><i id="malBar"></i></div>
     <ul class="check" id="mal"></ul>
-    <div class="grp" style="margin-top:30px">Comprar al llegar<small>en un 7-Eleven o tienda; antes de ir a Koh Mook</small></div>
+    <div class="grp" style="margin-top:30px">Comprar al llegar<small>en un 7-Eleven o tienda; antes de ir a Koh Mook · gastad los botes de más de 100 ml antes de volar el 12</small></div>
     <ul class="check" id="com"></ul>
   </div></section>
   <section class="band" id="diario" style="background:var(--sand)"><div class="wrap">
@@ -277,9 +277,13 @@ const RES=[
 ['tdac','fin','TDAC rellenada (29–31 dic)','Gratis, solo en tdac.immigration.go.th. Guardad el QR.']
 ];
 const MAL=[
-['pasaporte','Pasaporte'],['tdacqr','Captura del QR de la TDAC'],['copias','Reservas guardadas en el móvil'],['tarjetas','Tarjetas y algo de efectivo'],
-['medic','Medicinas habituales y botiquín básico'],['adaptador','Cargador, batería externa y adaptador'],['templo','Ropa que cubra hombros y rodillas para templos'],['bano','Bañadores y ropa ligera'],
-['escarpines','Calzado que se pueda mojar'],['libros','Libros (en las islas no hay)'],['mochila','Mochila pequeña para las lanchas'],['estanca','Bolsa estanca, plegada (la lleva Julia)'],['botella','Botella reutilizable']
+'Maleta o mochila de cabina (5 kg)',
+['ropa1','4 camisetas o tops ligeros'],['ropa2','2 pantalones cortos o faldas'],['ropa3','1 vestido ligero'],['bano','2 bikinis o bañadores'],['ropa4','6 mudas y 1 pijama fino'],
+['templo','1 pareo: cubre hombros en los templos y hace de toalla'],['escarpines','Sandalias que se puedan mojar'],['neceser','Neceser mini: líquidos de 100 ml en bolsa de 1 litro'],['medic','Medicinas y botiquín básico'],['estanca','Bolsa estanca, plegada (la lleva Julia)'],
+'Bolso, bajo el asiento',
+['pasaporte','Pasaporte'],['tdacqr','Captura del QR de la TDAC'],['copias','Reservas guardadas en el móvil'],['tarjetas','Tarjetas y algo de efectivo'],['adaptador','Cargador, adaptador y batería externa'],['libros','1 libro cada una, para intercambiar, o un Kindle'],['botella','Botella plegable, vacía'],
+'Puesto en el avión',
+['puesto1','Zapatillas'],['puesto2','Pantalón largo ligero (sirve para los templos)'],['puesto3','Sudadera o chaqueta']
 ];
 const COM=[
 ['repe','Repelente','En Bangkok, al llegar. Unos 50–120 THB'],['crema','Crema solar','En Lanta. Mirad que no dañe el coral: en los parques hay cremas prohibidas. Unos 200–400 THB'],
@@ -311,9 +315,9 @@ function renderChecks(){
   $('#resDone').innerHTML=done.map(r=>box(r,0)).join('');
   $('#resDoneBox').style.display=done.length?'':'none';$('#resDoneSum').textContent='Ya hecho ('+done.length+')';
   $('#resCount').textContent=done.length+' de '+RES.length+' hechas · quedan '+pend.length;$('#resBar').style.width=(100*done.length/RES.length)+'%';
-  $('#mal').innerHTML=MAL.map(r=>'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[1]+'</span></label></li>').join('');
+  const MI=MAL.filter(r=>typeof r!=='string');$('#mal').innerHTML=MAL.map(r=>typeof r==='string'?'<li style="grid-column:1/-1"><div class="grp">'+r+'</div></li>':'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[1]+'</span></label></li>').join('');
   $('#com').innerHTML=COM.map(r=>'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[1]+'<span class="how">'+r[2]+'</span></span></label></li>').join('');euros($('#com'));
-  const n=MAL.filter(r=>state.done[r[0]]).length;$('#malCount').textContent=n+' de '+MAL.length+' en la maleta';$('#malBar').style.width=(100*n/MAL.length)+'%';
+  const n=MI.filter(r=>state.done[r[0]]).length;$('#malCount').textContent=n+' de '+MI.length+' en la maleta';$('#malBar').style.width=(100*n/MI.length)+'%';
 }
 function renderPs(){
   const u=state.ps||'';const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
