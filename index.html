@@ -379,6 +379,11 @@ document.addEventListener('change',e=>{
   clearTimeout(timer);timer=setTimeout(save,900);
 });
 renderStatic();renderChecks();renderPs();
+
+function euros(root){const R=36.8,num=s=>+s.replace(/\./g,''),f=x=>{const e=x/R;return (e<10?e.toFixed(1):String(Math.round(e))).replace('.',',').replace(',0','')};
+const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?2:1}),a=[];while(w.nextNode())a.push(w.currentNode);
+for(const t of a)if(t.data.includes('THB')&&!t.data.includes('€)'))t.data=t.data.replace(/(\d[\d.]*)(?:–(\d[\d.]*))? THB/g,(m,x,y)=>m+' ('+f(num(x))+(y?'–'+f(num(y)):'')+' €)')}
+euros(document.querySelector('main'));
 if(window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;
   if(a)sync('Las marcas se comparten entre las dos.');
   else{try{const l=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(state.done,l.done||{});if(!state.ps&&l.ps)state.ps=l.ps;renderChecks();renderStatic();renderPs()}catch(e){}}
