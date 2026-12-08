@@ -103,6 +103,10 @@ footer{font-size:14px;color:var(--soft)}
 .check .how{display:block;font-size:14px;color:var(--soft)}
 @media(max-width:700px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mapfig{max-width:none}}
 
+.seg{display:inline-flex;border:1px solid var(--sea2);border-radius:999px;overflow:hidden;margin-bottom:16px}.seg button{font:600 16px Sarabun,sans-serif;border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.btot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:14px 24px;margin:0 0 20px}.btot .big{font-size:28px;font-weight:700;margin-top:3px}.btot small,.bd small{display:block;font-size:14px;color:var(--soft);font-weight:400}
+.bd{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 16px}.bd summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 0;list-style:none}.bd summary::-webkit-details-marker{display:none}.bd summary>span:first-child b::after{content:" +";color:var(--soft)}.bd[open] summary>span:first-child b::after{content:" –"}
+.bd .amt{text-align:right;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.bd ul{list-style:none;margin:0;padding:0 0 10px}.bd li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
 @media(max-width:600px){.day{grid-template-columns:66px minmax(0,1fr);gap:12px}.day .when{font-size:19px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
@@ -147,7 +151,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </svg>
   </div>
 </header>
-<nav data-k><div class="scroll"><a href="#resumen">Resumen</a><a href="#mapa">Mapa</a><a href="#reservas">Por reservar</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#diario">Diario</a></div></nav>
+<nav data-k><div class="scroll"><a href="#resumen">Resumen</a><a href="#presupuesto">Presupuesto</a><a href="#mapa">Mapa</a><a href="#reservas">Por reservar</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#diario">Diario</a></div></nav>
 <main data-k>
   <section class="band" id="resumen"><div class="wrap">
     <h2>Resumen del viaje</h2>
@@ -172,6 +176,11 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <g class="m-pin"><circle cx="105" cy="431" r="8" style="fill:#a8431a"/><text x="105" y="435">3</text></g><text class="m-lbl" x="93" y="440" text-anchor="end">Koh Mook</text>
         <g class="m-pin"><circle cx="131" cy="414" r="8" style="fill:#4a5560"/><text x="131" y="418">4</text></g><text class="m-lbl" x="143" y="418">Trang</text>
       </svg></div><div class="key"><span><i class="k-air"></i>Avión</span><span><i class="k-road"></i>Carretera</span><span><i class="k-boat"></i>Barco</span></div></aside></div>
+  </div></section>
+  <section class="band" id="presupuesto" style="background:var(--sand)"><div class="wrap">
+    <h2>Presupuesto</h2>
+    <div class="seg" role="group" aria-label="Ver el presupuesto"><button type="button" data-seg="1" aria-pressed="true">Por persona</button><button type="button" data-seg="2" aria-pressed="false">Las dos</button></div>
+    <div id="bud"></div>
   </div></section>
   <section class="band" id="reservas"><div class="wrap">
     <h2>Lo que queda por reservar</h2>
@@ -351,6 +360,42 @@ function euros(root){const R=36.8,num=s=>+s.replace(/\./g,''),f=x=>{const e=x/R;
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?2:1}),a=[];while(w.nextNode())a.push(w.currentNode);
 for(const t of a)if(t.data.includes('THB')&&!t.data.includes('€)'))t.data=t.data.replace(/(\d[\d.]*)(?:–(\d[\d.]*))? THB/g,(m,x,y)=>m+' ('+f(num(x))+(y?'–'+f(num(y)):'')+' €)')}
 euros(document.querySelector('main'));
+// Presupuesto: [día, título, [[concepto, importe de las dos, estado], ...]]. Importes en THB; {e:n} es en euros. p = pagado, r = reservado y se paga allí, e = pendiente aprox.
+const LAN=['Hotel: Lanta Nature House',2610,'r'],MKP=['Hotel: Happy Time, con desayuno',{e:89.07/2},'p'],MKE=['Hotel en Koh Mook, como las noches ya pagadas',{e:45},'e'],BKH=['Hotel junto al río',2500,'e'],EXT=['Agua, cafés y extras',300,'e'],e=(a,b)=>[a,b,'e'];
+const BUD=[
+[0,'Antes de salir',[['Vuelos Madrid–Bangkok, ida y vuelta',{e:1506.6},'p'],e('Seguro de viaje',{e:90}),e('eSIM de datos',{e:20}),e('Tasa de entrada, si llega a cobrarse',600)]],
+[1,'Llegada',[['Hotel: MIDO',1259,'r'],e('Grab al hotel',400),e('Cena',500),e('Masaje',1000)]],
+[2,'Templos y Chinatown',[['Hotel: MIDO, con desayuno',1259,'r'],e('Metro y barca',200),e('Entrada a Wat Pho',600),e('Entrada a Wat Arun',400),e('Comida',400),e('Masaje',1200),e('Cena en Chinatown',600)]],
+[3,'Vuelo a Krabi y Lanta',[['Vuelo a Krabi',{e:184.14},'p'],LAN,e('Grab al aeropuerto',400),e('Comida',400),e('Coche a Koh Lanta',2400),e('Cena',500)]],
+[4,'Koh Rok',[LAN,e('Desayuno',400),e('Excursión a Koh Rok, con comida y parque',4300),e('Cena',600)]],
+[5,'Playa y Old Town',[LAN,e('Desayuno',400),e('Comida',300),e('Taxi a Old Town, ida y vuelta',800),e('Masaje',1000),e('Cena',600)]],
+[6,'Playa',[LAN,e('Desayuno',400),e('Comida',300),e('Cena',600)]],
+[7,'Lancha a Koh Mook',[MKP,e('Desayuno',400),e('Traslado al puerto',400),e('Lancha a Koh Mook',1800),e('Comida',350),e('Tuk-tuk a Charlie',200),e('Cena',500)]],
+[8,'Playa en Koh Mook',[MKP,e('Tuk-tuk a Charlie',200),e('Comida',350),e('Masaje',800),e('Cena',500)]],
+[9,'Kradan y snorkel',[MKE,e('Barca compartida',1800),e('Entrada al parque',400),e('Comida en Kradan',600),e('Cena',500)]],
+[10,'Manglares y cueva',[MKE,e('Excursión a Hat Chao Mai, con parque',2700),e('Comida',350),e('Masaje',800),e('Cena',500)]],
+[11,'Cueva Esmeralda',[MKE,e('Barca a la cueva',1200),e('Entrada al parque',400),e('Tuk-tuk a Charlie',200),e('Comida',350),e('Cena',500)]],
+[12,'Vuelta a Bangkok',[['Vuelo Trang–Bangkok',{e:92.31},'p'],BKH,e('Barca y furgoneta a Trang',910),e('Comida',300),e('Grab al hotel',400),e('Cena',400)]],
+[13,'Bangkok tranquilo',[BKH,e('Desayuno',300),e('Transporte',300),e('Casa de Jim Thompson',450),e('Comida en ICONSIAM',450),e('Masaje',1000),e('Cena',500)]],
+[14,'Ayutthaya',[BKH,e('Desayuno',300),e('Tren, ida y vuelta',400),e('Tuk-tuk, 4 horas',1200),e('Templos',300),e('Comida',400),e('Cena',600)]],
+[15,'Vuelta a casa',[e('Desayuno',300),e('Transporte por la ciudad',200),e('Comida',500),e('Grab al aeropuerto',450)]]
+];
+for(const b of BUD)if(b[0])b[2].push(EXT);
+function renderBud(per){
+  const R=36.8,EU=x=>typeof x==='object'?x.e:x/R,dot=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+$)/g,'.'),
+  eur=x=>dot(x*per/2)+' €',thb=x=>dot(Math.round(x*R*per/2/10)*10)+' THB',
+  sum=(l,k)=>l.reduce((a,q)=>a+(!k||k.includes(q[2])?EU(q[1]):0),0),all=BUD.flatMap(b=>b[2]),days=BUD.slice(1).flatMap(b=>b[2]),
+  amt=q=>'<span class="amt"><b>'+eur(q)+'</b><small>'+thb(q)+'</small></span>',
+  tot=(l,x)=>'<div><div class="lbl">'+l+'</div><div class="big">'+eur(x)+'</div><small>'+thb(x)+'</small></div>',
+  open=[...document.querySelectorAll('#bud details[open]')].map(d=>d.dataset.d),
+  T={p:'Pagado',r:'Reservado, se paga allí',e:'Pendiente, aprox.'};
+  $('#bud').innerHTML='<div class="btot">'+tot('Total del viaje, aprox.',sum(all))+tot('Ya pagado',sum(all,'p'))+tot('Reservado, se paga allí',sum(all,'r'))+tot('Pendiente, aprox.',sum(all,'e'))+'</div>'+
+  '<p>Cada día en Tailandia sale de media por unos <b>'+eur(sum(days)/15)+'</b>'+(per===1?' por persona':' las dos')+', con hoteles y vuelos internos. Tocad un día para ver el detalle.</p>'+
+  BUD.map(b=>{const d=DAYS[b[0]-1],ok=sum(b[2],'pr'),pe=sum(b[2],'e');return '<details class="bd" data-d="'+b[0]+'"'+(open.includes(String(b[0]))?' open':'')+'><summary><span><b>'+(d?d[1]+' '+d[2]+' · ':'')+b[1]+'</b><small>'+(ok?'Reservado o pagado '+eur(ok)+' · ':'')+'Pendiente '+eur(pe)+'</small></span>'+amt(sum(b[2]))+'</summary><ul>'+b[2].map(q=>'<li><span>'+q[0]+'<small>'+T[q[2]]+'</small></span>'+amt(EU(q[1]))+'</li>').join('')+'</ul></details>'}).join('')+
+  '<p class="status">Calculado con una excursión o plan por día; si elegís playa, baja. No incluye compras, copas, taller de batik, maletas facturadas ni asientos. Cambio: 1 € = 36,8 THB (7 de diciembre de 2026).</p>';
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-seg]');if(!b)return;document.querySelectorAll('[data-seg]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderBud(+b.dataset.seg)});
+renderBud(1);
 if(window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;
   if(a)sync('Las marcas se comparten entre las dos.');
   else{try{const l=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(state.done,l.done||{});if(!state.ps&&l.ps)state.ps=l.ps;renderChecks();renderStatic();renderPs()}catch(e){}}
