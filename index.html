@@ -103,7 +103,7 @@ footer{font-size:14px;color:var(--soft)}
 .check .how{display:block;font-size:14px;color:var(--soft)}
 @media(max-width:700px){.mapgrid{grid-template-columns:minmax(0,1fr)}.mapfig{max-width:none}}
 
-.seg{display:inline-flex;border:1px solid var(--sea2);border-radius:999px;overflow:hidden;margin-bottom:16px}.seg button{font:600 16px Sarabun,sans-serif;border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
+.bd li.cat{margin:10px -16px 0;padding:10px 16px;background:var(--sand);border:0}.seg{display:inline-flex;border:1px solid var(--sea2);border-radius:999px;overflow:hidden;margin-bottom:16px}.seg button{font:600 16px Sarabun,sans-serif;border:0;background:none;color:var(--ink);padding:0 18px;min-height:44px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--sea);color:#fff}
 .btot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:14px 24px;margin:0 0 20px}.btot .big{font-size:28px;font-weight:700;margin-top:3px}.btot small,.bd small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 .bd{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 16px}.bd summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 0;list-style:none}.bd summary::-webkit-details-marker{display:none}.bd summary>span:first-child b::after{content:" +";color:var(--soft)}.bd[open] summary>span:first-child b::after{content:" –"}
 .bd .amt{text-align:right;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.bd ul{list-style:none;margin:0;padding:0 0 10px}.bd li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
@@ -372,12 +372,12 @@ const BUD=[
 [6,'Playa',[LAN,e('Desayuno',400),e('Comida',300),e('Cena',600)]],
 [7,'Lancha a Koh Mook',[MKP,e('Desayuno',400),e('Traslado al puerto',400),e('Lancha a Koh Mook',1800),e('Comida',350),e('Tuk-tuk a Charlie',200),e('Cena',500)]],
 [8,'Playa en Koh Mook',[MKP,e('Tuk-tuk a Charlie',200),e('Comida',350),e('Masaje',800),e('Cena',500)]],
-[9,'Kradan y snorkel',[MKE,e('Barca compartida',1800),e('Entrada al parque',400),e('Comida en Kradan',600),e('Cena',500)]],
+[9,'Kradan y snorkel',[MKE,e('Barca compartida a Kradan, Koh Ngai y Koh Cheuk',1800),e('Entrada al parque',400),e('Comida en Kradan',600),e('Cena',500)]],
 [10,'Manglares y cueva',[MKE,e('Excursión a Hat Chao Mai, con parque',2700),e('Comida',350),e('Masaje',800),e('Cena',500)]],
-[11,'Cueva Esmeralda',[MKE,e('Barca a la cueva',1200),e('Entrada al parque',400),e('Tuk-tuk a Charlie',200),e('Comida',350),e('Cena',500)]],
+[11,'Cueva Esmeralda',[MKE,e('Barca a la Cueva Esmeralda',1200),e('Entrada al parque',400),e('Tuk-tuk a Charlie',200),e('Comida',350),e('Cena',500)]],
 [12,'Vuelta a Bangkok',[['Vuelo Trang–Bangkok',{e:92.31},'p'],BKH,e('Barca y furgoneta a Trang',910),e('Comida',300),e('Grab al hotel',400),e('Cena',400)]],
-[13,'Bangkok tranquilo',[BKH,e('Desayuno',300),e('Transporte',300),e('Casa de Jim Thompson',450),e('Comida en ICONSIAM',450),e('Masaje',1000),e('Cena',500)]],
-[14,'Ayutthaya',[BKH,e('Desayuno',300),e('Tren, ida y vuelta',400),e('Tuk-tuk, 4 horas',1200),e('Templos',300),e('Comida',400),e('Cena',600)]],
+[13,'Bangkok tranquilo',[BKH,e('Desayuno',300),e('Transporte por la ciudad',300),e('Casa de Jim Thompson',450),e('Comida en ICONSIAM',450),e('Masaje',1000),e('Cena',500)]],
+[14,'Ayutthaya',[BKH,e('Desayuno',300),e('Tren a Ayutthaya, ida y vuelta',400),e('Tuk-tuk, 4 horas por Ayutthaya',1200),e('Templos de Ayutthaya',300),e('Comida',400),e('Cena',600)]],
 [15,'Vuelta a casa',[e('Desayuno',300),e('Transporte por la ciudad',200),e('Comida',500),e('Grab al aeropuerto',450)]]
 ];
 for(const b of BUD)if(b[0])b[2].push(EXT);
@@ -390,7 +390,8 @@ function renderBud(per){
   open=[...document.querySelectorAll('#bud details[open]')].map(d=>d.dataset.d),
   grp=k=>{const m=new Map();for(const b of BUD)for(const q of b[2])if(q[2]===k){const o=m.get(q[0])||{x:0,d:[]};o.x+=EU(q[1]);if(b[0])o.d.push(b[0]);m.set(q[0],o)}
     const l=[...m],when=d=>d.length?(d.length>2&&d[d.length-1]-d[0]===d.length-1?d[0]+'–'+d[d.length-1]:d.length>1?d.slice(0,-1).join(', ')+' y '+d[d.length-1]:d[0])+' ene':'Antes de salir';
-    return '<details class="bd" data-d="c'+k+'"'+(open.includes('c'+k)||(k!=='e'&&!document.querySelector('#bud details'))?' open':'')+'><summary><span><b>'+{p:'Ya pagado',r:'Reservado, se paga allí',e:'Pendiente, aprox.'}[k]+'</b><small>'+l.length+' conceptos</small></span>'+amt(sum(all,k))+'</summary><ul>'+l.map(([t,o])=>'<li><span>'+t+'<small>'+when(o.d)+'</small></span>'+amt(o.x)+'</li>').join('')+'</ul></details>'},
+    const cat=t=>/^(Desayuno|Comida|Cena|Agua)/.test(t)?'Comida y bebida':/^Hotel/.test(t)?'Hoteles':/^Masaje/.test(t)?'Masajes':/^(Seguro|eSIM|Tasa)/.test(t)?'Antes de salir':/^(Excursión|Entrada|Barca compartida|Barca a la cueva|Casa|Templos|Tren|Tuk-tuk, 4)/.test(t)?'Excursiones y entradas':'Transporte',row=([t,o])=>'<li><span>'+t+'<small>'+when(o.d)+'</small></span>'+amt(o.x)+'</li>';
+    return '<details class="bd" data-d="c'+k+'"'+(open.includes('c'+k)||!document.querySelector('#bud details')?' open':'')+'><summary><span><b>'+{p:'Ya pagado',r:'Reservado, se paga allí',e:'Pendiente, aprox.'}[k]+'</b><small>'+l.length+' conceptos</small></span>'+amt(sum(all,k))+'</summary><ul>'+(k==='e'?['Comida y bebida','Excursiones y entradas','Hoteles','Transporte','Masajes','Antes de salir'].map(c=>{const z=l.filter(([t])=>cat(t)===c);return '<li class="cat"><b>'+c+'</b>'+amt(z.reduce((a,q)=>a+q[1].x,0))+'</li>'+z.map(row).join('')}).join(''):l.map(row).join(''))+'</ul></details>'},
   T={p:'Pagado',r:'Reservado, se paga allí',e:'Pendiente, aprox.'};
   $('#bud').innerHTML='<div class="btot">'+tot('Total del viaje, aprox.',sum(all))+tot('Media por día en Tailandia',sum(days)/15)+'</div><h3 style="margin-bottom:10px">Por conceptos</h3>'+['p','r','e'].map(grp).join('')+'<h3 style="margin:24px 0 10px">Por días</h3>'+
   '<p>La media incluye hoteles y vuelos internos. Tocad un día para ver el detalle.</p>'+
