@@ -38,14 +38,23 @@ footer{color:var(--soft);font-size:14px;padding:0 0 40px}
 li.e{grid-template-columns:minmax(0,1fr)}.a{display:flex;flex-wrap:wrap;gap:0 20px}
 .c{display:inline-flex;align-items:center;gap:9px;min-height:44px;font-weight:600;cursor:pointer}.c input{width:22px;height:22px;accent-color:#0f7b84;margin:0}
 html{scroll-padding-top:76px}
+header{position:relative;overflow:hidden;min-height:clamp(340px,60vw,460px);display:flex;flex-direction:column}header>.w{position:relative;z-index:1;width:100%;flex:1;display:flex;flex-direction:column;align-items:flex-start}header h1{margin-top:auto;font-size:clamp(36px,9vw,56px)}
+.cover{position:absolute;inset:0}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,25,.6),rgba(0,20,25,.12) 32%,rgba(0,20,25,.85))}
+.lead{font-size:20px;line-height:1.5;margin:24px 0 4px;text-wrap:pretty}
+.shot{display:block;margin:0 0 12px}.shot img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;background:var(--sand)}.shot img[hidden]{display:none}
+li.has{grid-template-columns:minmax(0,1fr)}li.has .t{margin-bottom:-6px}
+li.dish>div{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:14px}li.dish>div>*{grid-column:1}li.dish .shot{grid-column:2;grid-row:1/4;margin:0}li.dish .shot img{aspect-ratio:1;border-radius:12px}li.dish .a{grid-column:1/-1}
+.eat{display:grid;grid-auto-flow:column;grid-auto-columns:min(62%,230px);gap:14px;overflow-x:auto;scroll-snap-type:x proximity;margin:10px -20px 0;padding:0 20px 10px}.eat figure{margin:0;scroll-snap-align:center}.eat img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block;background:var(--sand)}.eat img[hidden]{display:none}.eat b{display:block;margin-top:8px;font-size:18px}.eat span{color:var(--soft);font-size:15px;line-height:1.4;display:block}
+.cred summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.cred ul{padding-left:18px;margin:4px 0}
 input:focus-visible,a:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
 </style>
+<script src="fotos.js?v=24"></script>
 </head>
 <body>
-<header><div class="w"><a href="index.html#resumen">← Todo el viaje</a><h1 id="h"></h1><p id="s"></p></div></header>
+<header><div class="cover" id="cover" data-foto></div><div class="w"><a href="index.html#resumen">← Todo el viaje</a><h1 id="h"></h1><p id="s"></p></div></header>
 <nav aria-label="Días del viaje"><div class="days" id="n"></div></nav>
 <main class="w" id="m"></main>
-<footer class="w">Horas orientativas. Los precios con «unos» son estimaciones; comprobadlos antes de reservar. Lo que elegís se guarda solo en vuestro móvil. Cambio usado: 1 € = 36,8 THB (7 de diciembre de 2026).</footer>
+<footer class="w">Horas orientativas. Los precios con «unos» son estimaciones; comprobadlos antes de reservar. Lo que elegís se guarda solo en vuestro móvil. Cambio usado: 1 € = 36,8 THB (7 de diciembre de 2026).<div class="cred" id="cred"></div></footer>
 <script>
 // Visita: [hora, nombre, descripción, horario y precio, búsqueda en el mapa, opcional]. Un texto suelto es un subtítulo.
 const D={
@@ -283,18 +292,21 @@ let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
 const x=D[n],$=i=>document.getElementById(i),map=q=>q.startsWith('https:')?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
 const KC=n<3||n>11?'#86366f':n<7?'#0a6670':'#a8431a';document.querySelector('header').style.background=KC;document.documentElement.style.setProperty('--sea',KC);
 document.title='Día '+n+': '+x.t;$('h').textContent=x.t;$('s').textContent=x.w+' '+n+' de enero · '+(n===15?'Dormís en el avión':'Dormís en: '+x.d);
-$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'&v=23"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
+$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'&v=24"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
 const chk=(id,t)=>'<label class="c"><input type="checkbox" data-c="'+id.replace(/"/g,'&quot;')+'"'+((S[n]||[]).includes(id)?' checked':'')+'> '+t+'</label>';
-let html='<nav class="jump" aria-label="En este día">'+(E[n]?'<a href="#planes">Planes</a>'+E[n].map((g,k)=>'<a href="#g'+k+'">'+g[0]+'</a>').join(''):'')+'</nav><section class="pick" id="pick" aria-live="polite"></section><div id="planes">',open=false;
-const item=(v,t,ck)=>'<li class="v'+(t?'':' e')+'">'+(t?'<div class="t">'+t+'</div>':'')+'<div><h3>'+v[0]+(v[4]?'<span class="o">Opcional</span>':'')+'</h3><p>'+v[1]+'</p>'+(v[2]?'<p class="i">'+v[2]+'</p>':'')+'<div class="a">'+(ck?chk(ck,'Elegir'):'')+(v[3]?'<a class="m" href="'+map(v[3])+'">Ver en el mapa</a>':'')+'</div></div></li>';
+$('cover').innerHTML=foto(DIAF[n][0],1280,1);
+let html='<p class="lead">'+DIAF[n][1]+'</p><nav class="jump" aria-label="En este día">'+(E[n]?'<a href="#planes">Planes</a>'+E[n].map((g,k)=>'<a href="#g'+k+'">'+g[0]+'</a>').join(''):'')+'</nav><section class="pick" id="pick" aria-live="polite"></section><div id="planes">',open=false;
+const seen=new Set();
+const item=(v,t,ck)=>{const vk=VISF[v[0]],rk=!t&&RESF[v[0]],big=t&&vk&&!seen.has(vk)&&vk!==DIAF[n][0],k=big?vk:rk;if(big)seen.add(vk);const ph=k?'<span class="shot" data-foto>'+foto(k,big?960:330)+'</span>':'';
+  return '<li class="v'+(t?'':' e')+(big?' has':rk?' dish':'')+'">'+(t?'<div class="t">'+t+'</div>':'')+'<div>'+ph+'<h3>'+v[0]+(v[4]?'<span class="o">Opcional</span>':'')+'</h3><p>'+v[1]+'</p>'+(v[2]?'<p class="i">'+v[2]+'</p>':'')+'<div class="a">'+(ck?chk(ck,'Elegir'):'')+(v[3]?'<a class="m" href="'+map(v[3])+'">Ver en el mapa</a>':'')+'</div></div></li>'};
 for(const v of x.v){
   if(typeof v==='string'){html+=(open?'</ol>':'')+'<h2>'+v+'</h2>'+(/^(Opción|Plan) /.test(v)?chk(v,'Elegir esta opción'):'')+'<ol>';open=true;continue}
   if(!open){html+='<ol>';open=true}
   html+=item([v[1],v[2],v[3],v[4],v[5]],v[0],v[5]?v[1]:'');
 }
-html+='</ol></div>';
+html+='</ol></div><section><h2>Para probar hoy</h2><div class="eat">'+DIAF[n][2].map(k=>'<figure data-foto>'+foto(k,500)+'<figcaption><b>'+FOTO[k][1]+'</b><span>'+FOTO[k][2]+'</span></figcaption></figure>').join('')+'</div></section>';
 (E[n]||[]).forEach((g,k)=>{html+='<section id="g'+k+'"><h2>'+g[0]+'</h2><ol>'+g[1].map(q=>item(q,'',g[0]+': '+q[0])).join('')+'</ol></section>'});
-$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'&v=23">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'&v=23">Día '+(n+1)+' →</a>':'')+'</div>';
+$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'&v=24">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'&v=24">Día '+(n+1)+' →</a>':'')+'</div>';
 function pick(){const l=S[n]||[],p=$('pick');if(!document.querySelector('[data-c]')){p.remove();return}
   p.innerHTML='<h2>Lo que habéis elegido</h2>'+(l.length?'<ul>'+l.map(t=>'<li>'+t+'</li>').join('')+'</ul><a class="m" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Tailandia, '+x.w+' '+n+' de enero:\n'+l.map(t=>'- '+t).join('\n'))+'">Enviar por WhatsApp</a>':'<p>Nada todavía. Marcad «Elegir» en lo que os guste.</p>')}
 document.addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const l=(S[n]||[]).filter(t=>t!==id);if(e.target.checked)l.push(id);S[n]=l;try{localStorage.setItem('tailandia27-elegido',JSON.stringify(S))}catch(_){ }pick()});
@@ -305,6 +317,7 @@ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.par
 for(const t of a)if(t.data.includes('THB')&&!t.data.includes('€)'))t.data=t.data.replace(/(\d[\d.]*)(?:–(\d[\d.]*))? THB/g,(m,x,y)=>m+' ('+f(num(x))+(y?'–'+f(num(y)):'')+' €)')}
 euros(document.body);
 const c=document.querySelector('[aria-current]');$('n').scrollLeft=c.offsetLeft-$('n').clientWidth/2;
+fotoCreditos($('cred'));
 </script>
 </body>
 </html>
