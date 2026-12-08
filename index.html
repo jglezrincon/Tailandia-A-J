@@ -364,7 +364,7 @@ euros(document.querySelector('main'));
 const LAN=['Hotel: Lanta Nature House',2610,'r'],MKP=['Hotel: Happy Time, con desayuno',{e:89.07/2},'p'],MKE=['Hotel en Koh Mook, como las noches ya pagadas',{e:45},'e'],BKH=['Hotel junto al río',2500,'e'],EXT=['Agua, cafés y extras',300,'e'],e=(a,b)=>[a,b,'e'];
 const BUD=[
 [0,'Antes de salir',[['Vuelos Madrid–Bangkok, ida y vuelta',{e:1506.6},'p'],e('Seguro de viaje',{e:90}),e('eSIM de datos',{e:20}),e('Tasa de entrada, si llega a cobrarse',600)]],
-[1,'Llegada',[['Hotel: MIDO',1259,'r'],e('Grab al hotel',400),e('Cena',500),e('Masaje',1000)]],
+[1,'Llegada',[['Hotel: MIDO, con desayuno',1259,'r'],e('Grab al hotel',400),e('Cena',500),e('Masaje',1000)]],
 [2,'Templos y Chinatown',[['Hotel: MIDO, con desayuno',1259,'r'],e('Metro y barca',200),e('Entrada a Wat Pho',600),e('Entrada a Wat Arun',400),e('Comida',400),e('Masaje',1200),e('Cena en Chinatown',600)]],
 [3,'Vuelo a Krabi y Lanta',[['Vuelo a Krabi',{e:184.14},'p'],LAN,e('Grab al aeropuerto',400),e('Comida',400),e('Coche a Koh Lanta',2400),e('Cena',500)]],
 [4,'Koh Rok',[LAN,e('Desayuno',400),e('Excursión a Koh Rok, con comida y parque',4300),e('Cena',600)]],
@@ -388,9 +388,12 @@ function renderBud(per){
   amt=q=>'<span class="amt"><b>'+eur(q)+'</b><small>'+thb(q)+'</small></span>',
   tot=(l,x)=>'<div><div class="lbl">'+l+'</div><div class="big">'+eur(x)+'</div><small>'+thb(x)+'</small></div>',
   open=[...document.querySelectorAll('#bud details[open]')].map(d=>d.dataset.d),
+  grp=k=>{const m=new Map();for(const b of BUD)for(const q of b[2])if(q[2]===k){const o=m.get(q[0])||{x:0,d:[]};o.x+=EU(q[1]);if(b[0])o.d.push(b[0]);m.set(q[0],o)}
+    const l=[...m],when=d=>d.length?(d.length>2&&d[d.length-1]-d[0]===d.length-1?d[0]+'–'+d[d.length-1]:d.length>1?d.slice(0,-1).join(', ')+' y '+d[d.length-1]:d[0])+' ene':'Antes de salir';
+    return '<details class="bd" data-d="c'+k+'"'+(open.includes('c'+k)||(k!=='e'&&!document.querySelector('#bud details'))?' open':'')+'><summary><span><b>'+{p:'Ya pagado',r:'Reservado, se paga allí',e:'Pendiente, aprox.'}[k]+'</b><small>'+l.length+' conceptos</small></span>'+amt(sum(all,k))+'</summary><ul>'+l.map(([t,o])=>'<li><span>'+t+'<small>'+when(o.d)+'</small></span>'+amt(o.x)+'</li>').join('')+'</ul></details>'},
   T={p:'Pagado',r:'Reservado, se paga allí',e:'Pendiente, aprox.'};
-  $('#bud').innerHTML='<div class="btot">'+tot('Total del viaje, aprox.',sum(all))+tot('Ya pagado',sum(all,'p'))+tot('Reservado, se paga allí',sum(all,'r'))+tot('Pendiente, aprox.',sum(all,'e'))+'</div>'+
-  '<p>Cada día en Tailandia sale de media por unos <b>'+eur(sum(days)/15)+'</b>'+(per===1?' por persona':' las dos')+', con hoteles y vuelos internos. Tocad un día para ver el detalle.</p>'+
+  $('#bud').innerHTML='<div class="btot">'+tot('Total del viaje, aprox.',sum(all))+tot('Media por día en Tailandia',sum(days)/15)+'</div><h3 style="margin-bottom:10px">Por conceptos</h3>'+['p','r','e'].map(grp).join('')+'<h3 style="margin:24px 0 10px">Por días</h3>'+
+  '<p>La media incluye hoteles y vuelos internos. Tocad un día para ver el detalle.</p>'+
   BUD.map(b=>{const d=DAYS[b[0]-1],ok=sum(b[2],'pr'),pe=sum(b[2],'e');return '<details class="bd" data-d="'+b[0]+'"'+(open.includes(String(b[0]))?' open':'')+'><summary><span><b>'+(d?d[1]+' '+d[2]+' · ':'')+b[1]+'</b><small>'+(ok?'Reservado o pagado '+eur(ok)+' · ':'')+'Pendiente '+eur(pe)+'</small></span>'+amt(sum(b[2]))+'</summary><ul>'+b[2].map(q=>'<li><span>'+q[0]+'<small>'+T[q[2]]+'</small></span>'+amt(EU(q[1]))+'</li>').join('')+'</ul></details>'}).join('')+
   '<p class="status">Calculado con una excursión o plan por día; si elegís playa, baja. No incluye compras, copas, taller de batik, maletas facturadas ni asientos. Cambio: 1 € = 36,8 THB (7 de diciembre de 2026).</p>';
 }
