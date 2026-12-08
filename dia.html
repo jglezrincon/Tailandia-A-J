@@ -60,10 +60,9 @@ tip:'Entrada en el hotel hasta medianoche. Acostaos pronto: mañana hay templos.
 ['10:00','Wat Pho','El Buda reclinado de 46 metros. Dentro está la escuela de masaje más famosa del país.','Desde las 8:00 · 300 THB por persona, en efectivo','Wat Pho Bangkok'],
 ['12:00','Comer en Tha Tien','Puestos y terrazas junto al embarcadero.','Unos 100–250 THB por persona','Tha Tien Pier Bangkok'],
 ['13:30','Wat Arun','Barca para cruzar el río. El templo cubierto de porcelana de colores.','8:00–18:00 · 200 THB por persona, más la barca','Wat Arun Bangkok'],
-['15:30','Talat Noi','Callejuelas antiguas, murales y cafés junto al río.','','Talat Noi Bangkok',1],
-'Masaje: opciones',
-['17:00','Masaje en KLAI Thai Spa','En Chinatown, al lado de la cena. Masaje tailandés o de pies; mejor reservar.','12:00–22:00 · 60 min: 600 THB, 90 min: 900 THB por persona','KLAI Thai Spa Phat Sai Road Bangkok',1],
-['16:30','Drenaje linfático en Unwa Wellness','En Lumphini, con cita. Para ir, saltaos Talat Noi; después, metro hasta Chinatown.','10:00–20:00 · 60 min: 1.499 THB, 90 min: 1.900 THB por persona','Unwa Wellness Kian Gwan House 3 Bangkok',1],
+['15:30','Barca y metro a Silom','Barca a la orilla de Wat Pho, metro azul (MRT) de Sanam Chai a Silom y BTS de Sala Daeng a Chong Nonsi.','Unos 50–70 THB por persona','Chong Nonsi BTS Bangkok'],
+['16:30','Drenaje linfático en SAYA LUXE','En Silom, junto al BTS Chong Nonsi. En la carta es «Post-Surgery Recovery Massage»: decid que lo queréis por el vuelo. Hay que reservar. <a href="https://www.gowabi.com/th/provider/saya-luxe-massage-spa-bangkok-mahanakhon-center-silom" target="_blank" rel="noopener">Reservar en GoWabi</a>.','11:00–0:00 · 60 min: 990 THB por persona con la oferta, 1.390 THB sin ella','https://www.google.com/maps/search/?api=1&query=SAYA%20LUXE%20Massage%20Spa%20Bangkok&query_place_id=ChIJHf5SQQCZ4jARgDgKONUH6L0'],
+['18:00','Talat Noi','Callejuelas antiguas, murales y cafés junto al río, de camino a Chinatown.','','Talat Noi Bangkok',1],
 'Por la noche',
 ['19:00','Chinatown (Yaowarat)','Cena de puesto en puesto. Vuelta en metro desde Wat Mangkon.','Mejor al anochecer · Unos 200–400 THB por persona','Yaowarat Road Bangkok']],
 tip:'Hombros y rodillas cubiertos para los templos. Si pesa el jet lag, saltaos Talat Noi.'},
@@ -284,7 +283,7 @@ let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
 const x=D[n],$=i=>document.getElementById(i),map=q=>q.startsWith('https:')?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
 const KC=n<3||n>11?'#86366f':n<7?'#0a6670':'#a8431a';document.querySelector('header').style.background=KC;document.documentElement.style.setProperty('--sea',KC);
 document.title='Día '+n+': '+x.t;$('h').textContent=x.t;$('s').textContent=x.w+' '+n+' de enero · '+(n===15?'Dormís en el avión':'Dormís en: '+x.d);
-$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'&v=22"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
+$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'&v=23"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
 const chk=(id,t)=>'<label class="c"><input type="checkbox" data-c="'+id.replace(/"/g,'&quot;')+'"'+((S[n]||[]).includes(id)?' checked':'')+'> '+t+'</label>';
 let html='<nav class="jump" aria-label="En este día">'+(E[n]?'<a href="#planes">Planes</a>'+E[n].map((g,k)=>'<a href="#g'+k+'">'+g[0]+'</a>').join(''):'')+'</nav><section class="pick" id="pick" aria-live="polite"></section><div id="planes">',open=false;
 const item=(v,t,ck)=>'<li class="v'+(t?'':' e')+'">'+(t?'<div class="t">'+t+'</div>':'')+'<div><h3>'+v[0]+(v[4]?'<span class="o">Opcional</span>':'')+'</h3><p>'+v[1]+'</p>'+(v[2]?'<p class="i">'+v[2]+'</p>':'')+'<div class="a">'+(ck?chk(ck,'Elegir'):'')+(v[3]?'<a class="m" href="'+map(v[3])+'">Ver en el mapa</a>':'')+'</div></div></li>';
@@ -295,7 +294,7 @@ for(const v of x.v){
 }
 html+='</ol></div>';
 (E[n]||[]).forEach((g,k)=>{html+='<section id="g'+k+'"><h2>'+g[0]+'</h2><ol>'+g[1].map(q=>item(q,'',g[0]+': '+q[0])).join('')+'</ol></section>'});
-$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'&v=22">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'&v=22">Día '+(n+1)+' →</a>':'')+'</div>';
+$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'&v=23">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'&v=23">Día '+(n+1)+' →</a>':'')+'</div>';
 function pick(){const l=S[n]||[],p=$('pick');if(!document.querySelector('[data-c]')){p.remove();return}
   p.innerHTML='<h2>Lo que habéis elegido</h2>'+(l.length?'<ul>'+l.map(t=>'<li>'+t+'</li>').join('')+'</ul><a class="m" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Tailandia, '+x.w+' '+n+' de enero:\n'+l.map(t=>'- '+t).join('\n'))+'">Enviar por WhatsApp</a>':'<p>Nada todavía. Marcad «Elegir» en lo que os guste.</p>')}
 document.addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const l=(S[n]||[]).filter(t=>t!==id);if(e.target.checked)l.push(id);S[n]=l;try{localStorage.setItem('tailandia27-elegido',JSON.stringify(S))}catch(_){ }pick()});
