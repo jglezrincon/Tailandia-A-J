@@ -243,6 +243,22 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   </div></section>
   <section class="band" id="maleta" style="background:var(--sand)"><div class="wrap">
     <h2>Maleta</h2>
+    <div class="grp">Qué cabe en cada vuelo<small>por persona · todo lo que se lleva a bordo pesa junto</small></div>
+    <div class="cards" style="margin-bottom:30px">
+      <div class="card"><h3>Iberojet · ida y vuelta</h3><p><b>10 kg en total</b> entre la maleta de cabina y el accesorio.</p><ul>
+        <li><b>Maleta de cabina:</b> 56 × 45 × 25 cm como máximo, con asas, bolsillos y ruedas. Va en el compartimento de arriba.</li>
+        <li><b>Accesorio:</b> bolso, mochila pequeña o portátil de 35 × 30 × 20 cm como máximo. Va bajo el asiento de delante.</li>
+        <li>Capacidad: una mochila de viaje de <b>40–45 L</b> que no pase de 55 cm de alto y una mochila de día de <b>15–20 L</b>.</li>
+        <li>Mejor una mochila que abra como maleta y pese poco vacía (1–1,5 kg).</li>
+      </ul></div>
+      <div class="card"><h3>VietJet · 3 ene, a Krabi</h3><p><b>Solo 5 kg de mano.</b></p><ul>
+        <li>La mochila de 40 L con lo de dos semanas pesa más: hay que comprar maleta facturada antes de volar.</li>
+      </ul></div>
+      <div class="card"><h3>AirAsia · 12 ene, a Bangkok</h3><ul>
+        <li>Mirad en la reserva cuánto equipaje de mano incluye. Si no os llega, añadid maleta facturada.</li>
+        <li>Líquidos de más de 100 ml, gastados antes de volar.</li>
+      </ul></div>
+    </div>
     <div class="grp">Llevar de casa<small>por persona, solo con equipaje de cabina · lavad la ropa en Lanta y en Koh Mook</small></div>
     <div class="lbl" id="malCount"></div><div class="bar"><i id="malBar"></i></div>
     <ul class="check" id="mal"></ul>
@@ -307,17 +323,17 @@ const RES=[
 ['traslado','dic','Traslado Koh Mook → aeropuerto de Trang, 12 ene, 12:45','Barca y furgoneta, 455 THB por persona (12 €).'],
 ['saya','dic','Drenaje linfático en SAYA LUXE, sáb 2 ene, 16:30 (las dos)','60 min, 990 THB por persona (27 €) con la oferta. En GoWabi: «Post-Surgery Recovery Massage (60 min)».<br><a href="https://www.gowabi.com/th/provider/saya-luxe-massage-spa-bangkok-mahanakhon-center-silom" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Reservar en GoWabi</a>'],
 ['asientos','dic','Asientos juntas en Iberojet','Tarifa Basic: van sin asignar.'],
-['equipaje','dic','Revisar el equipaje de la tarifa Basic','Y añadir maleta facturada si hace falta.'],
+['equipaje','dic','Revisar el equipaje de la tarifa Basic','Basic: 10 kg de mano entre maleta (56 × 45 × 25 cm) y accesorio (35 × 30 × 20 cm). Añadir maleta facturada si hace falta.'],
 ['tarjeta','fin','Tarjeta sin comisiones (Wise, Revolut o similar)',''],
 ['esim','fin','eSIM de datos instalada','Para la TDAC, Grab y los mapas nada más llegar.'],
 ['apps','fin','Grab y Bolt instaladas',''],
 ['tdac','fin','TDAC rellenada (29–31 dic)','Gratis, solo en tdac.immigration.go.th. Guardad el QR.']
 ];
 const MAL=[
-'Maleta o mochila de cabina (5 kg)',
+'Mochila de cabina, 40–45 L (máx. 56 × 45 × 25 cm)',
 ['ropa1','4 camisetas o tops ligeros'],['ropa2','2 pantalones cortos o faldas'],['ropa3','1 vestido ligero'],['bano','2 bikinis o bañadores'],['ropa4','6 mudas y 1 pijama fino'],
 ['templo','1 pareo: cubre hombros en los templos y hace de toalla'],['escarpines','Sandalias que se puedan mojar'],['neceser','Neceser mini: líquidos de 100 ml en bolsa de 1 litro'],['medic','Medicinas y botiquín básico'],['estanca','Bolsa estanca, plegada (la lleva Julia)'],
-'Bolso, bajo el asiento',
+'Accesorio bajo el asiento, 15–20 L (máx. 35 × 30 × 20 cm)',
 ['pasaporte','Pasaporte'],['tdacqr','Captura del QR de la TDAC'],['copias','Reservas guardadas en el móvil'],['tarjetas','Tarjetas y algo de efectivo'],['adaptador','Cargador, adaptador y batería externa'],['libros','1 libro cada una, para intercambiar, o un Kindle'],['botella','Botella plegable, vacía'],
 'Puesto en el avión',
 ['puesto1','Zapatillas'],['puesto2','Pantalón largo ligero (sirve para los templos)'],['puesto3','Sudadera o chaqueta']
