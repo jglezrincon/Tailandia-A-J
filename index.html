@@ -110,6 +110,10 @@ footer{font-size:14px;color:var(--soft)}
 .btot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));gap:14px 24px;margin:0 0 20px}.btot .big{font-size:28px;font-weight:700;margin-top:3px}.btot small,.bd small{display:block;font-size:14px;color:var(--soft);font-weight:400}
 .bd{background:var(--bg);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 16px}.bd summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:12px 0;list-style:none}.bd summary::-webkit-details-marker{display:none}.bd summary>span:first-child b::after{content:" +";color:var(--soft)}.bd[open] summary>span:first-child b::after{content:" –"}
 .bd .amt{text-align:right;flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}.bd ul{list-style:none;margin:0;padding:0 0 10px}.bd li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;max-width:460px}.quick a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.55);color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.2}.quick a[hidden]{display:none}.quick .main{grid-column:1/-1;background:#fff;border-color:#fff;color:#08414a;font-size:17px;min-height:50px}.quick a:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+nav a[aria-current]{background:var(--sea);color:#fff}nav .scroll{scrollbar-width:none}nav .scroll::-webkit-scrollbar{display:none}
+@media(max-width:600px){.fig{height:210px}nav::after{content:"";position:absolute;inset:0 0 0 auto;width:28px;background:linear-gradient(90deg,transparent,var(--bg));pointer-events:none}nav a{padding:10px 12px}
+.tiles.pics{gap:8px}.tiles.pics a{display:grid;grid-template-columns:104px minmax(0,1fr)}.tiles.pics .pic{aspect-ratio:auto;height:100%;min-height:104px;position:relative}.tiles.pics img{position:absolute;inset:0}.tiles.pics .tx{padding:10px 12px}.tiles.pics .tx strong{font-size:17px}.tiles.pics .tx em{font-size:14.5px;line-height:1.35}}
 @media(max-width:600px){.day{grid-template-columns:66px minmax(0,1fr);gap:12px}.day .when{font-size:19px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
@@ -121,6 +125,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <h1>Tailandia, del 1 al 15 de enero</h1>
     <p>Julia y Ana · Templos, islas y mar de Andamán, sin prisas</p>
     <div><span class="pill" id="count">Cargando…</span></div>
+    <div class="quick"><a class="main" href="https://www.polarsteps.com/julietcorner/30771121-tailandia?s=e71b3c35-50e7-4310-971c-724d9a021cb7&amp;referral=true" target="_blank" rel="noopener">Ver el viaje en Polarsteps ↗</a><a class="main" id="hoyBtn" href="#resumen" hidden>Plan de hoy</a><a href="qr.html">Ver los QR</a><a href="#seguro">Seguro 24 h</a><a href="#documentos">Documentos</a></div>
   </div>
   <div class="fig" aria-hidden="true"><img class="ph cov" data-f="kradan2" alt="" src="https://commons.wikimedia.org/wiki/Special:FilePath/2016%20Prowincja%20Trang%2C%20Ko%20Kradan%20(07).jpg?width=1280" onerror="this.remove()">
     <svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice">
@@ -184,7 +189,6 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <section class="band" id="diario" style="background:var(--sand)"><div class="wrap">
     <h2>Diario en Polarsteps</h2>
     <div id="ps"><p><a class="pill" style="text-decoration:none" href="https://www.polarsteps.com/julietcorner/30771121-tailandia?s=e71b3c35-50e7-4310-971c-724d9a021cb7&amp;referral=true" target="_blank" rel="noopener">Abrir nuestro viaje en Polarsteps</a></p></div>
-    <footer style="margin-top:28px">Horarios y duraciones orientativos: confirmadlos al reservar.<div class="cred" id="cred"></div></footer>
   </div></section>
   <section class="band" id="reservas"><div class="wrap">
     <h2>Lo que queda por reservar</h2>
@@ -282,6 +286,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <h2>Presupuesto</h2>
     <div class="seg" role="group" aria-label="Ver el presupuesto"><button type="button" data-seg="1" aria-pressed="true">Por persona</button><button type="button" data-seg="2" aria-pressed="false">Las dos</button></div>
     <div id="bud"></div>
+    <footer style="margin-top:28px">Horarios y duraciones orientativos: confirmadlos al reservar.<div class="cred" id="cred"></div></footer>
   </div></section>
 </main>
 <script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true,"h-lanta3":true,"h-lanta":true,"h-mook":true,"h-mook2":true,"v-tst":true,"seguro":true,"tdac":true},"ps":"https://www.polarsteps.com/julietcorner/30771121-tailandia?s=e71b3c35-50e7-4310-971c-724d9a021cb7&referral=true"}</script>
@@ -319,28 +324,28 @@ const STOPS=[
 ['Bangkok','#86366f',[12,13,14,15],['boat','car','air'],'Koh Mook → Trang → Bangkok','12 ene · barca y furgoneta a las 12:45 (unas 2 h), 455 THB por persona · AirAsia FD3246, 18:40 → 20:05 en Don Mueang','3 noches','Hotel',0,['Mejor junto al río: os movéis en barco, sin atascos']],
 ['Madrid','',[],['air'],'Bangkok → Madrid','Vie 15 ene, 18:35 → sáb 16 ene, 02:25 · Iberojet E9-846, tarifa Basic','']
 ];
-const GRP=[['ya','Esta semana','lo que antes se llena'],['dic','Antes del 15 de diciembre',''],['fin','La última semana','del 24 al 31 de diciembre']];
+const GRP=[['ya','Antes de volar','jueves 31 de diciembre, 21:45'],['dic','Para los días 2 y 3',''],['fin','Para el resto del viaje','del 7 al 15 de enero']];
 const RES=[
 ['h-mook','ya','Alojamiento en Koh Mook, 7–9 ene (2 noches): Happy Time Bungalow',''],
 ['h-mook2','ya','Alojamiento en Koh Mook, 9–12 ene (3 noches): Phumiphat Resort',''],
 ['v-kbv','ya','Vuelo Bangkok → Krabi, 3 ene, 14:25: confirmado','VietJet VZ342.'],
 ['v-tst','ya','Vuelo Trang → Bangkok, 12 ene, 18:40: confirmado','AirAsia FD3246.'],
-['l-mook','ya','Lancha Lanta → Koh Mook, 7 ene, 10:30','900 THB por persona (24 €). En 12go.asia o con el operador.'],
+['l-mook','fin','Lancha Lanta → Koh Mook, 7 ene, 10:30','900 THB por persona (24 €). En 12go.asia o con el operador.'],
 ['m-kbv','ya','Maleta facturada para el vuelo a Krabi','La tarifa Eco solo incluye equipaje de mano de 5 kg por persona.'],
 ['seguro','ya','Seguro de viaje: IATI Mochilero, pagado',''],
 ['h-lanta3','ya','Alojamiento en Koh Lanta, 3–6 ene (3 noches): Lanta Nature House',''],
 ['h-lanta','ya','Koh Lanta, noche del 6 al 7 de enero: Lanta Nature House',''],
 ['t-lanta','dic','Traslado aeropuerto de Krabi → Koh Lanta, 3 ene','Furgoneta compartida o taxi privado.'],
 ['h-bkk1','dic','Hotel en Bangkok, 1–3 ene (2 noches): MIDO Hotel',''],
-['h-bkk2','dic','Hotel en Bangkok, 12–15 ene (3 noches)','Junto al río; el vuelo sale el 15 a las 18:35 de Suvarnabhumi.'],
-['traslado','dic','Traslado Koh Mook → aeropuerto de Trang, 12 ene, 12:45','Barca y furgoneta, 455 THB por persona (12 €).'],
+['h-bkk2','fin','Hotel en Bangkok, 12–15 ene (3 noches)','Junto al río; el vuelo sale el 15 a las 18:35 de Suvarnabhumi.'],
+['traslado','fin','Traslado Koh Mook → aeropuerto de Trang, 12 ene, 12:45','Barca y furgoneta, 455 THB por persona (12 €).'],
 ['saya','dic','Drenaje linfático en SAYA LUXE, sáb 2 ene, 16:30 (las dos)','60 min, 990 THB por persona (27 €) con la oferta. En GoWabi: «Post-Surgery Recovery Massage (60 min)».<br><a href="https://www.gowabi.com/th/provider/saya-luxe-massage-spa-bangkok-mahanakhon-center-silom" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Reservar en GoWabi</a>'],
-['asientos','dic','Asientos juntas en Iberojet','Tarifa Basic: van sin asignar.'],
-['equipaje','dic','Revisar el equipaje de la tarifa Basic','Basic: 10 kg de mano entre maleta (56 × 45 × 25 cm) y accesorio (35 × 30 × 20 cm). Añadir maleta facturada si hace falta.'],
-['tarjeta','fin','Tarjeta sin comisiones (Wise, Revolut o similar)',''],
-['esim','fin','eSIM de datos instalada','Para la TDAC, Grab y los mapas nada más llegar.'],
-['apps','fin','Grab y Bolt instaladas',''],
-['tdac','fin','TDAC de las dos: hecha','Están en Documentos. Guardad el QR.']
+['asientos','ya','Asientos juntas en Iberojet','Tarifa Basic: van sin asignar.'],
+['equipaje','ya','Revisar el equipaje de la tarifa Basic','Basic: 10 kg de mano entre maleta (56 × 45 × 25 cm) y accesorio (35 × 30 × 20 cm). Añadir maleta facturada si hace falta.'],
+['tarjeta','ya','Tarjeta sin comisiones (Wise, Revolut o similar)',''],
+['esim','ya','eSIM de datos instalada','Para la TDAC, Grab y los mapas nada más llegar.'],
+['apps','ya','Grab y Bolt instaladas',''],
+['tdac','ya','TDAC de las dos: hecha','Están en Documentos. Guardad el QR.']
 ];
 const MAL=[
 'Mochila de cabina, 40–45 L (máx. 56 × 45 × 25 cm)',
@@ -367,7 +372,7 @@ function renderStatic(){
   $('#count').textContent=toGo>1?'Faltan '+toGo+' días para volar':toGo===1?'¡Volamos mañana!':toGo===0?'¡Hoy volamos! 21:45 desde Barajas':now<='2027-01-15'?'Día '+(dayDiff('2027-01-01',now)+1)+' de 15':'Viaje terminado';
   const t=DAYS.find(d=>d[0]===now);
   const box=$('#todayBox');
-  if(t){box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=25">Ver el día completo</a></div>'}
+  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=25';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=25">Ver el día completo</a></div>'}
   const IC={air:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',boat:'<path d="M2 15h20l-3.5 6h-13zM11 2v11H4zM13 5l6 8h-6z"/>',car:'<path d="M5 6h14l3 6v6h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-6zm1.3 2-1.8 4h15l-1.8-4z"/>'};
   const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
   $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
@@ -412,6 +417,11 @@ document.addEventListener('change',e=>{
   clearTimeout(timer);timer=setTimeout(save,900);
 });
 renderStatic();renderChecks();renderPs();
+{const sc=$('nav .scroll'),ls=[...sc.querySelectorAll('a[href^="#"]')],ts=ls.map(a=>$(a.getAttribute('href')));let cur=null,q=0;
+const mark=()=>{q=0;let k=-1,best=-1e9;ts.forEach((t,i)=>{const y=t.getBoundingClientRect().top;if(y<140&&y>best){best=y;k=i}});
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=ls.length-1;
+const a=ls[k]||null;if(a===cur)return;if(cur)cur.removeAttribute('aria-current');cur=a;if(a){a.setAttribute('aria-current','true');sc.scrollLeft=a.offsetLeft-sc.offsetLeft-(sc.clientWidth-a.offsetWidth)/2}};
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(mark)},{passive:true});mark()}
 
 function euros(root){const R=36.8,num=s=>+s.replace(/\./g,''),f=x=>{const e=x/R;return (e<10?e.toFixed(1):String(Math.round(e))).replace('.',',').replace(',0','')};
 const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style')?2:1}),a=[];while(w.nextNode())a.push(w.currentNode);
