@@ -155,7 +155,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </svg>
   </div>
 </header>
-<nav data-k><div class="scroll"><a href="#resumen">Resumen</a><a href="#documentos">Documentos</a><a href="#presupuesto">Presupuesto</a><a href="#mapa">Mapa</a><a href="#reservas">Por reservar</a><a href="#seguro">Seguro</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#diario">Diario</a></div></nav>
+<nav data-k><div class="scroll"><a href="#resumen">Resumen</a><a href="#mapa">Mapa</a><a href="#diario">Diario</a><a href="#reservas">Por reservar</a><a href="#seguro">Seguro</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#documentos">Documentos</a><a href="#presupuesto">Presupuesto</a></div></nav>
 <main data-k>
   <section class="band" id="resumen"><div class="wrap">
     <h2>Resumen del viaje</h2>
@@ -181,23 +181,10 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <g class="m-pin"><circle cx="131" cy="414" r="8" style="fill:#4a5560"/><text x="131" y="418">4</text></g><text class="m-lbl" x="143" y="418">Trang</text>
       </svg></div><div class="key"><span><i class="k-air"></i>Avión</span><span><i class="k-road"></i>Carretera</span><span><i class="k-boat"></i>Barco</span></div></aside></div>
   </div></section>
-  <section class="band" id="documentos"><div class="wrap">
-    <h2>Documentos</h2>
-    <div class="cards">
-      <div class="card"><h3>Vuelo de ida, 31 dic</h3><p>Embarque a las <b>20:45</b>, salida a las 21:45. Asientos 39J (Julia) y 39K (Ana).</p>
-        <p class="ins"><a href="qr.html"><b>Ver los QR</b>Julia y Ana</a><a href="https://drive.google.com/file/d/1jzQKpAdkFePmkVH9D_MbAUGryWqtqdGr/view" target="_blank" rel="noopener"><b>Tarjeta de embarque, Julia</b>PDF</a><a href="https://drive.google.com/file/d/10rOFEiO8_-FK13bbAfKKQRULM52UT-4-/view" target="_blank" rel="noopener"><b>Tarjeta de embarque, Ana</b>PDF</a></p></div>
-      <div class="card"><h3>Entrada en Tailandia (TDAC)</h3>
-        <p class="ins"><a href="qr.html"><b>Ver los QR</b>Julia y Ana</a><a href="https://drive.google.com/file/d/1jgx0So6LylpZ5zvBMIeq8v-ocHSsyLkR/view" target="_blank" rel="noopener"><b>TDAC de Ana</b>PDF</a><a href="https://drive.google.com/file/d/148s6KmD8odpRBoCdqoA2edaQ7gOJh9J4/view" target="_blank" rel="noopener"><b>TDAC de Julia</b>PDF</a></p>
-        <p>Enseñad el QR en inmigración, junto con el pasaporte.</p></div>
-      <div class="card"><h3>Reservas y seguro</h3>
-        <p class="ins"><a href="https://drive.google.com/file/d/1XrDsA7ptw1X4os6EhpVB38Mjv7rlxMum/view" target="_blank" rel="noopener"><b>Hotel Phumiphat, 9–12 ene</b>Reserva</a><a href="https://drive.google.com/file/d/11xU8uKr722wQC72HKFheNIBH1zrgTlGd/view" target="_blank" rel="noopener"><b>Póliza del seguro</b>PDF</a><a href="https://drive.google.com/drive/folders/1FdcKLPjZlbx9tl4f0D6wsFZ0QRnxWsqs" target="_blank" rel="noopener"><b>Todos los documentos</b>Carpeta</a></p></div>
-    </div>
-    <p class="status">Los QR se ven aquí tras abrir una vez el enlace privado en cada móvil. Los PDF están en el Drive de Julia y solo los abre quien tenga permiso. Descargadlos en el móvil antes de salir, para verlos sin internet.</p>
-  </div></section>
-  <section class="band" id="presupuesto" style="background:var(--sand)"><div class="wrap">
-    <h2>Presupuesto</h2>
-    <div class="seg" role="group" aria-label="Ver el presupuesto"><button type="button" data-seg="1" aria-pressed="true">Por persona</button><button type="button" data-seg="2" aria-pressed="false">Las dos</button></div>
-    <div id="bud"></div>
+  <section class="band" id="diario" style="background:var(--sand)"><div class="wrap">
+    <h2>Diario en Polarsteps</h2>
+    <div id="ps"></div>
+    <footer style="margin-top:28px">Horarios y duraciones orientativos: confirmadlos al reservar.<div class="cred" id="cred"></div></footer>
   </div></section>
   <section class="band" id="reservas"><div class="wrap">
     <h2>Lo que queda por reservar</h2>
@@ -278,10 +265,23 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="grp" style="margin-top:30px">Comprar al llegar<small>en un 7-Eleven o tienda; antes de ir a Koh Mook · gastad los botes de más de 100 ml antes de volar el 12</small></div>
     <ul class="check" id="com"></ul>
   </div></section>
-  <section class="band" id="diario"><div class="wrap">
-    <h2>Diario en Polarsteps</h2>
-    <div id="ps"></div>
-    <footer style="margin-top:28px">Horarios y duraciones orientativos: confirmadlos al reservar.<div class="cred" id="cred"></div></footer>
+  <section class="band" id="documentos"><div class="wrap">
+    <h2>Documentos</h2>
+    <div class="cards">
+      <div class="card"><h3>Vuelo de ida, 31 dic</h3><p>Embarque a las <b>20:45</b>, salida a las 21:45. Asientos 39J (Julia) y 39K (Ana).</p>
+        <p class="ins"><a href="qr.html"><b>Ver los QR</b>Julia y Ana</a><a href="https://drive.google.com/file/d/1jzQKpAdkFePmkVH9D_MbAUGryWqtqdGr/view" target="_blank" rel="noopener"><b>Tarjeta de embarque, Julia</b>PDF</a><a href="https://drive.google.com/file/d/10rOFEiO8_-FK13bbAfKKQRULM52UT-4-/view" target="_blank" rel="noopener"><b>Tarjeta de embarque, Ana</b>PDF</a></p></div>
+      <div class="card"><h3>Entrada en Tailandia (TDAC)</h3>
+        <p class="ins"><a href="qr.html"><b>Ver los QR</b>Julia y Ana</a><a href="https://drive.google.com/file/d/1jgx0So6LylpZ5zvBMIeq8v-ocHSsyLkR/view" target="_blank" rel="noopener"><b>TDAC de Ana</b>PDF</a><a href="https://drive.google.com/file/d/148s6KmD8odpRBoCdqoA2edaQ7gOJh9J4/view" target="_blank" rel="noopener"><b>TDAC de Julia</b>PDF</a></p>
+        <p>Enseñad el QR en inmigración, junto con el pasaporte.</p></div>
+      <div class="card"><h3>Reservas y seguro</h3>
+        <p class="ins"><a href="https://drive.google.com/file/d/1XrDsA7ptw1X4os6EhpVB38Mjv7rlxMum/view" target="_blank" rel="noopener"><b>Hotel Phumiphat, 9–12 ene</b>Reserva</a><a href="https://drive.google.com/file/d/11xU8uKr722wQC72HKFheNIBH1zrgTlGd/view" target="_blank" rel="noopener"><b>Póliza del seguro</b>PDF</a><a href="https://drive.google.com/drive/folders/1FdcKLPjZlbx9tl4f0D6wsFZ0QRnxWsqs" target="_blank" rel="noopener"><b>Todos los documentos</b>Carpeta</a></p></div>
+    </div>
+    <p class="status">Los QR se ven aquí tras abrir una vez el enlace privado en cada móvil. Los PDF están en el Drive de Julia y solo los abre quien tenga permiso. Descargadlos en el móvil antes de salir, para verlos sin internet.</p>
+  </div></section>
+  <section class="band" id="presupuesto" style="background:var(--sand)"><div class="wrap">
+    <h2>Presupuesto</h2>
+    <div class="seg" role="group" aria-label="Ver el presupuesto"><button type="button" data-seg="1" aria-pressed="true">Por persona</button><button type="button" data-seg="2" aria-pressed="false">Las dos</button></div>
+    <div id="bud"></div>
   </div></section>
 </main>
 <script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true,"h-lanta3":true,"h-lanta":true,"h-mook":true,"h-mook2":true,"v-tst":true,"seguro":true,"tdac":true}}</script>
