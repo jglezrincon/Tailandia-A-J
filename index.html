@@ -160,7 +160,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     </svg>
   </div>
 </header>
-<nav data-k><div class="scroll"><a href="#resumen">Resumen</a><a href="#mapa">Mapa</a><a href="https://www.polarsteps.com/julietcorner/30771121-tailandia?s=e71b3c35-50e7-4310-971c-724d9a021cb7&amp;referral=true" target="_blank" rel="noopener">Polarsteps ↗</a><a href="#reservas">Por reservar</a><a href="#seguro">Seguro</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#documentos">Documentos</a><a href="#presupuesto">Presupuesto</a></div></nav>
+<nav data-k><div class="scroll"><a href="#resumen">Resumen</a><a href="#mapa">Mapa</a><a href="#reservas">Por reservar</a><a href="#seguro">Seguro</a><a href="#consejos">Consejos</a><a href="#maleta">Maleta</a><a href="#documentos">Documentos</a><a href="#presupuesto">Presupuesto</a></div></nav>
 <main data-k>
   <section class="band" id="resumen"><div class="wrap">
     <h2>Resumen del viaje</h2>
@@ -185,10 +185,6 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
         <g class="m-pin"><circle cx="105" cy="431" r="8" style="fill:#a8431a"/><text x="105" y="435">3</text></g><text class="m-lbl" x="93" y="440" text-anchor="end">Koh Mook</text>
         <g class="m-pin"><circle cx="131" cy="414" r="8" style="fill:#4a5560"/><text x="131" y="418">4</text></g><text class="m-lbl" x="143" y="418">Trang</text>
       </svg></div><div class="key"><span><i class="k-air"></i>Avión</span><span><i class="k-road"></i>Carretera</span><span><i class="k-boat"></i>Barco</span></div></aside></div>
-  </div></section>
-  <section class="band" id="diario" style="background:var(--sand)"><div class="wrap">
-    <h2>Diario en Polarsteps</h2>
-    <div id="ps"><p><a class="pill" style="text-decoration:none" href="https://www.polarsteps.com/julietcorner/30771121-tailandia?s=e71b3c35-50e7-4310-971c-724d9a021cb7&amp;referral=true" target="_blank" rel="noopener">Abrir nuestro viaje en Polarsteps</a></p></div>
   </div></section>
   <section class="band" id="reservas"><div class="wrap">
     <h2>Lo que queda por reservar</h2>
@@ -289,7 +285,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <footer style="margin-top:28px">Horarios y duraciones orientativos: confirmadlos al reservar.<div class="cred" id="cred"></div></footer>
   </div></section>
 </main>
-<script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true,"h-lanta3":true,"h-lanta":true,"h-mook":true,"h-mook2":true,"v-tst":true,"seguro":true,"tdac":true},"ps":"https://www.polarsteps.com/julietcorner/30771121-tailandia?s=e71b3c35-50e7-4310-971c-724d9a021cb7&referral=true"}</script>
+<script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true,"h-lanta3":true,"h-lanta":true,"h-mook":true,"h-mook2":true,"v-tst":true,"seguro":true,"tdac":true}}</script>
 <script data-k>
 {
 const $=s=>document.querySelector(s);
@@ -390,15 +386,6 @@ function renderChecks(){
   $('#com').innerHTML=COM.map(r=>'<li><label><input type="checkbox" data-id="'+r[0]+'"'+(state.done[r[0]]?' checked':'')+'><span>'+r[1]+'<span class="how">'+r[2]+'</span></span></label></li>').join('');euros($('#com'));
   const n=MI.filter(r=>state.done[r[0]]).length;$('#malCount').textContent=n+' de '+MI.length+' en la maleta';$('#malBar').style.width=(100*n/MI.length)+'%';
 }
-function renderPs(){
-  const u=state.ps||'';const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  $('#ps').innerHTML=(u?'<p><a class="pill" style="text-decoration:none" href="'+esc(u)+'" target="_blank" rel="noopener">Abrir nuestro viaje en Polarsteps</a></p>':'<p class="lbl">Cread el viaje en la app de Polarsteps, copiad su enlace y pegadlo aquí. Lo verá también la otra.</p>'+
-  '<form id="psf" style="display:flex;gap:8px;flex-wrap:wrap"><input id="psi" type="url" placeholder="https://www.polarsteps.com/…" value="'+esc(u)+'" style="flex:1 1 240px;font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px"><button style="font:inherit;font-weight:600;padding:10px 18px;border-radius:10px;border:0;background:var(--sea2);color:#fff;min-height:44px;cursor:pointer">Guardar enlace</button></form>');
-}
-document.addEventListener('submit',e=>{if(e.target.id!=='psf')return;e.preventDefault();
-  const v=$('#psi').value.trim();if(v&&!/^https:\/\//.test(v)){$('#psi').focus();return}
-  if(v)state.ps=v;else delete state.ps;renderPs();clearTimeout(timer);save();
-});
 function sync(t){$('#sync').textContent=t}
 async function save(){
   try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
@@ -416,7 +403,7 @@ document.addEventListener('change',e=>{
   renderChecks();if(now<'2027-01-01')renderStatic();
   clearTimeout(timer);timer=setTimeout(save,900);
 });
-renderStatic();renderChecks();renderPs();
+renderStatic();renderChecks();
 {const sc=$('nav .scroll'),ls=[...sc.querySelectorAll('a[href^="#"]')],ts=ls.map(a=>$(a.getAttribute('href')));let cur=null,q=0;
 const mark=()=>{q=0;let k=-1,best=-1e9;ts.forEach((t,i)=>{const y=t.getBoundingClientRect().top;if(y<140&&y>best){best=y;k=i}});
 if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)k=ls.length-1;
@@ -470,9 +457,9 @@ renderBud(1);
 fotoCreditos($('#cred'));
 if(window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;
   if(a)sync('Las marcas se comparten entre las dos.');
-  else{try{const l=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(state.done,l.done||{});if(!state.ps&&l.ps)state.ps=l.ps;renderChecks();renderStatic();renderPs()}catch(e){}}
+  else{try{const l=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(state.done,l.done||{});renderChecks();renderStatic()}catch(e){}}
 }).catch(()=>{})}
-else{try{const l=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(state.done,l.done||{});if(!state.ps&&l.ps)state.ps=l.ps;renderChecks();renderStatic();renderPs()}catch(e){}}
+else{try{const l=JSON.parse(localStorage.getItem(LS)||'{}');Object.assign(state.done,l.done||{});renderChecks();renderStatic()}catch(e){}}
 }
 </script>
 </body>
