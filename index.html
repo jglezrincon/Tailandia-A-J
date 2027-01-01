@@ -117,7 +117,7 @@ nav a[aria-current]{background:var(--sea);color:#fff}nav .scroll{scrollbar-width
 @media(max-width:600px){.day{grid-template-columns:66px minmax(0,1fr);gap:12px}.day .when{font-size:19px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
-<script data-k src="fotos.js?v=25"></script>
+<script data-k src="fotos.js?v=26"></script>
 </head>
 <body>
 <header class="hero" data-k>
@@ -297,7 +297,7 @@ const LS='tailandia27';let art=null,timer=null;
 const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
 const DAYS=[
 ['2027-01-01','Vie','1','MIDO Hotel, Pradiphat Road, Bangkok','Llegada',['Aterrizaje a las 15:30 en Suvarnabhumi','Tren a Phaya Thai y BTS a Saphan Khwai, o Grab directo al hotel','Cena tranquila y a dormir pronto'],'MIDO Hotel, Bangkok'],
-['2027-01-02','Sáb','2','Wat Pho, Bangkok','Templos, río y Chinatown',['Wat Pho y, cruzando en barca, Wat Arun','Drenaje linfático en SAYA LUXE, a las 16:30','Opcional: paseo por Talat Noi','Por la noche, comida callejera en Chinatown (Yaowarat)'],'MIDO Hotel, Bangkok'],
+['2027-01-02','Sáb','2','Wat Pho, Bangkok','Templos, río y Chinatown',['Opción A: Gran Palacio a las 8:30 y después Wat Pho','Opción B: Wat Pho y, cruzando en barca, Wat Arun','Drenaje linfático en SAYA LUXE, a las 16:30','Opcional: paseo por Talat Noi','Por la noche, comida callejera en Chinatown (Yaowarat)'],'MIDO Hotel, Bangkok'],
 ['2027-01-03','Dom','3','Chatuchak Weekend Market, Bangkok','Chatuchak y vuelo a Krabi',['Mercados de Or Tor Kor (8:15) y Chatuchak (9:00–10:45)','Salida del hotel a las 11:30 hacia Suvarnabhumi','Vuelo VZ342 de Suvarnabhumi (14:25) a Krabi (15:55)','Coche a Koh Lanta (2–3 h); el último ferri sale a las 22:00'],'Lanta Nature House, Koh Lanta'],
 ['2027-01-04','Lun','4','Klong Nin Beach, Koh Lanta','Playa o Koh Rok',['Opción A: playa tranquila en Klong Nin','Opción B: excursión a Koh Rok (día entero)','Opción C: taller de batik y Old Town'],'Lanta Nature House, Koh Lanta'],
 ['2027-01-05','Mar','5','Koh Lanta','Old Town o cueva y faro',['Opción A: playa y Old Town','Opción B: cueva de Khao Mai Kaew, parque nacional y faro','Opción C: taller de batik y Old Town'],'Lanta Nature House, Koh Lanta'],
@@ -368,11 +368,11 @@ function renderStatic(){
   $('#count').textContent=toGo>1?'Faltan '+toGo+' días para volar':toGo===1?'¡Volamos mañana!':toGo===0?'¡Hoy volamos! 21:45 desde Barajas':now<='2027-01-15'?'Día '+(dayDiff('2027-01-01',now)+1)+' de 15':'Viaje terminado';
   const t=DAYS.find(d=>d[0]===now);
   const box=$('#todayBox');
-  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=25';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=25">Ver el día completo</a></div>'}
+  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=26';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=26">Ver el día completo</a></div>'}
   const IC={air:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',boat:'<path d="M2 15h20l-3.5 6h-13zM11 2v11H4zM13 5l6 8h-6z"/>',car:'<path d="M5 6h14l3 6v6h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-6zm1.3 2-1.8 4h15l-1.8-4z"/>'};
   const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
   $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
-    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]&&!s[10]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles pics">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=25"'+(d[0]===now?' aria-current="date"':'')+'><span class="pic" data-foto>'+foto(DIAF[d[2]][0],500)+'</span><span class="tx"><b>'+d[1]+' '+d[2]+' ene</b><strong>'+d[4]+'</strong><em>'+DIAF[d[2]][1]+'</em></span></a>').join('')+'</div></section>':'')).join('');
+    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]&&!s[10]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles pics">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=26"'+(d[0]===now?' aria-current="date"':'')+'><span class="pic" data-foto>'+foto(DIAF[d[2]][0],500)+'</span><span class="tx"><b>'+d[1]+' '+d[2]+' ene</b><strong>'+d[4]+'</strong><em>'+DIAF[d[2]][1]+'</em></span></a>').join('')+'</div></section>':'')).join('');
   euros($('#dayGrid'));
 }
 function renderChecks(){

@@ -3,6 +3,7 @@ const FOTO={
 noche:['Panorama of Chao Phraya River from Iconsiam at night, Bangkok.jpg','El río Chao Phraya de noche, Bangkok'],
 rio:['Chao Phraya River from Iconsiam at night, Bangkok 2.jpg','Bangkok de noche, desde el río'],
 arun:['Templo Wat Arun, Bangkok, Tailandia, 2013-08-22, DD 28.jpg','Wat Arun, Bangkok'],
+palacio:['wiki:Wat Phra Kaew','Wat Phra Kaew, en el Gran Palacio'],
 pho:['Wat Pho, Bangkok, Tailandia, 2013-08-22, DD 06.jpg','El Buda reclinado de Wat Pho'],
 talat:['Strassenszene im Taladnoi im Chinatown Bangkok.jpg','Una calle de Talat Noi'],
 yao:['Yaowarat at night (32455695783).jpg','Yaowarat, el barrio chino, de noche'],
@@ -57,7 +58,7 @@ const DIAF={
 14:['chai','Excursión a la antigua capital: templos en ruinas, estupas y la cabeza de Buda que abrazó un árbol.',['soi','som','mango']],
 15:['flor','Flores, una última comida y a casa con la maleta llena.',['padthai','soi']]};
 // nombre de la visita -> foto
-const VISF={'Wat Pho':'pho','Wat Arun':'arun','Talat Noi':'talat','Chinatown (Yaowarat)':'yao','Mercado de Chatuchak':'chat','Klong Nin':'nin','Atardecer en Klong Nin':'sol','Atardecer':'sol','Excursión a Koh Rok y Koh Haa':'rok','Lanta Old Town':'old','Comida y paseo por Old Town':'old','Cena sobre el mar':'muelle','Parque nacional y faro':'faro','Atardecer en Kantiang':'kant','Playa de Sivalai y pueblo':'mook2','Playa de Sivalai':'mook','Playa de Charlie':'charlie','Atardecer en la playa de Charlie':'charlie','Cueva Esmeralda':'cueva','Koh Kradan':'kradan2','Koh Ngai':'ngai','Kayak entre manglares y cueva de Chao Mai':'chaomai','Casa de Jim Thompson':'jim','ICONSIAM':'icon','Masaje de despedida':'masaje','Wat Mahathat':'buda','Wat Phra Si Sanphet':'sanphet','Wat Chaiwatthanaram':'chai','Pak Khlong Talat':'flor','Drenaje linfático en SAYA LUXE':'masaje','Masaje en Sol Massage':'masaje'};
+const VISF={'Gran Palacio y Wat Phra Kaew':'palacio','Wat Pho':'pho','Wat Arun':'arun','Talat Noi':'talat','Chinatown (Yaowarat)':'yao','Mercado de Chatuchak':'chat','Klong Nin':'nin','Atardecer en Klong Nin':'sol','Atardecer':'sol','Excursión a Koh Rok y Koh Haa':'rok','Lanta Old Town':'old','Comida y paseo por Old Town':'old','Cena sobre el mar':'muelle','Parque nacional y faro':'faro','Atardecer en Kantiang':'kant','Playa de Sivalai y pueblo':'mook2','Playa de Sivalai':'mook','Playa de Charlie':'charlie','Atardecer en la playa de Charlie':'charlie','Cueva Esmeralda':'cueva','Koh Kradan':'kradan2','Koh Ngai':'ngai','Kayak entre manglares y cueva de Chao Mai':'chaomai','Casa de Jim Thompson':'jim','ICONSIAM':'icon','Masaje de despedida':'masaje','Wat Mahathat':'buda','Wat Phra Si Sanphet':'sanphet','Wat Chaiwatthanaram':'chai','Pak Khlong Talat':'flor','Drenaje linfático en SAYA LUXE':'masaje','Masaje en Sol Massage':'masaje'};
 // restaurante -> plato (foto orientativa, no del local)
 const RESF={'Thipsamai':'padthai','Padthai de Soi Phiphaksa':'padthai','Phed Mark':'kra','Pee Nong Kitchen':'kra','Som Tam Jay So':'som','BurnBusaba':'som','Lay Lao (Ari)':'som','Joom Silom Sticky Rice':'mango','Krua Aroy-Aroy':'soi','Dao Restaurant':'tom','Aroy Tatien':'satay','Jai-Dee Home':'satay','Pad Thai @ Klong Nin':'mass','Mayow Thai Kitchen':'mass'};
 const fotoUrl=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f)+'?width='+w;
