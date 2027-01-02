@@ -49,7 +49,7 @@ li.dish>div{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:14p
 .cred summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.cred ul{padding-left:18px;margin:4px 0}
 input:focus-visible,a:focus-visible{outline:3px solid #ff5a3c;outline-offset:2px}
 </style>
-<script src="fotos.js?v=27"></script>
+<script src="fotos.js?v=28"></script>
 </head>
 <body>
 <header><div class="cover" id="cover" data-foto></div><div class="w"><a href="index.html#resumen">← Todo el viaje</a><h1 id="h"></h1><p id="s"></p></div></header>
@@ -84,7 +84,7 @@ tip:'Llevad 600 THB en efectivo para las entradas de Wat Pho. Y acostaos pronto:
 ['9:00','Mercado de Chatuchak','Artesanía, cerámica, ropa y comida. Al abrir hay menos calor; algunos puestos abren hacia las 10:00.','Sáb y dom, 9:00–18:00 · Gratis','Chatuchak Weekend Market Bangkok'],
 ['10:45','Vuelta al hotel','A por las maletas, unos 10 minutos en Grab.','','MIDO Hotel Pradiphat Road Bangkok'],
 ['11:30','Al aeropuerto de Suvarnabhumi','Grab, o BTS hasta Phaya Thai y tren. Estad allí antes de las 12:45.','Grab: unos 350–450 THB el coche','Suvarnabhumi Airport'],
-['14:25','Vuelo a Krabi','VietJet VZ342, llega a las 15:55. Confirmado.','92,07 € por persona, ya pagado · Equipaje de mano: 5 kg por persona','Krabi Airport'],
+['14:25','Vuelo a Krabi','VietJet VZ342, llega a las 15:55. Embarque a las 13:40; la puerta cierra a las 14:10. Asientos 27A (Julia) y 27B (Ana). <a href="qr.html">Ver las tarjetas de embarque</a>.','92,07 € por persona, ya pagado · Equipaje de mano: 5 kg por persona','Krabi Airport'],
 ['16:45','Coche a Koh Lanta','De 2 a 3 horas, con el ferri de coches incluido.','Ferri de 6:00 a 22:00 · Unos 2.000–2.800 THB el coche, según el hotel','Hua Hin Pier Krabi'],
 ['20:00','Llegada al hotel','Lanta Nature House, en Klong Nin.','Entrada hasta las 22:00','Lanta Nature House Koh Lanta']],
 tip:'Comprad cosas pequeñas: las lleváis de isla en isla y en el vuelo a Krabi solo entran 5 kg de mano por persona.'},
@@ -303,7 +303,7 @@ let n=+new URLSearchParams(location.search).get('d');if(!D[n])n=1;
 const x=D[n],$=i=>document.getElementById(i),map=q=>q.startsWith('https:')?q:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
 const KC=n<3||n>11?'#86366f':n<7?'#0a6670':'#a8431a';document.querySelector('header').style.background=KC;document.documentElement.style.setProperty('--sea',KC);
 document.title='Día '+n+': '+x.t;$('h').textContent=x.t;$('s').textContent=x.w+' '+n+' de enero · '+(n===15?'Dormís en el avión':'Dormís en: '+x.d);
-$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'&v=27"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
+$('n').innerHTML=Object.keys(D).map(k=>'<a href="dia.html?d='+k+'&v=28"'+(+k===n?' aria-current="page"':'')+' aria-label="'+k+' de enero">'+k+'</a>').join('');
 const chk=(id,t)=>'<label class="c"><input type="checkbox" data-c="'+id.replace(/"/g,'&quot;')+'"'+((S[n]||[]).includes(id)?' checked':'')+'> '+t+'</label>';
 $('cover').innerHTML=foto(DIAF[n][0],1280,1);
 let html='<p class="lead">'+DIAF[n][1]+'</p><nav class="jump" aria-label="En este día">'+(x.nota?'<a href="#nota">'+x.nota[0]+'</a>':'')+(E[n]?'<a href="#planes">Planes</a>'+E[n].map((g,k)=>'<a href="#g'+k+'">'+g[0]+'</a>').join(''):'')+'</nav><section class="pick" id="pick" aria-live="polite"></section>'+(x.nota?'<section class="nota" id="nota"><h2>'+x.nota[0]+'</h2>'+x.nota[1]+'</section>':'')+'<div id="planes">',open=false;
@@ -317,7 +317,7 @@ for(const v of x.v){
 }
 html+='</ol></div><section><h2>Para probar hoy</h2><div class="eat">'+DIAF[n][2].map(k=>'<figure data-foto>'+foto(k,500)+'<figcaption><b>'+FOTO[k][1]+'</b><span>'+FOTO[k][2]+'</span></figcaption></figure>').join('')+'</div></section>';
 (E[n]||[]).forEach((g,k)=>{html+='<section id="g'+k+'"><h2>'+g[0]+'</h2><ol>'+g[1].map(q=>item(q,'',g[0]+': '+q[0])).join('')+'</ol></section>'});
-$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'&v=27">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'&v=27">Día '+(n+1)+' →</a>':'')+'</div>';
+$('m').innerHTML=html+'<p class="tip"><b>Ojo:</b> '+x.tip+'</p><div class="pn">'+(D[n-1]?'<a href="dia.html?d='+(n-1)+'&v=28">← Día '+(n-1)+'</a>':'<span></span>')+(D[n+1]?'<a href="dia.html?d='+(n+1)+'&v=28">Día '+(n+1)+' →</a>':'')+'</div>';
 function pick(){const l=S[n]||[],p=$('pick');if(!document.querySelector('[data-c]')){p.remove();return}
   p.innerHTML='<h2>Lo que habéis elegido</h2>'+(l.length?'<ul>'+l.map(t=>'<li>'+t+'</li>').join('')+'</ul><a class="m" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('Tailandia, '+x.w+' '+n+' de enero:\n'+l.map(t=>'- '+t).join('\n'))+'">Enviar por WhatsApp</a>':'<p>Nada todavía. Marcad «Elegir» en lo que os guste.</p>')}
 document.addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const l=(S[n]||[]).filter(t=>t!==id);if(e.target.checked)l.push(id);S[n]=l;try{localStorage.setItem('tailandia27-elegido',JSON.stringify(S))}catch(_){ }pick()});

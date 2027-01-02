@@ -117,7 +117,7 @@ nav a[aria-current]{background:var(--sea);color:#fff}nav .scroll{scrollbar-width
 @media(max-width:600px){.day{grid-template-columns:66px minmax(0,1fr);gap:12px}.day .when{font-size:19px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
-<script data-k src="fotos.js?v=27"></script>
+<script data-k src="fotos.js?v=28"></script>
 </head>
 <body>
 <header class="hero" data-k>
@@ -268,6 +268,8 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
   <section class="band" id="documentos"><div class="wrap">
     <h2>Documentos</h2>
     <div class="cards">
+      <div class="card"><h3>Vuelo a Krabi, 3 ene</h3><p>VietJet VZ342, desde Suvarnabhumi. Embarque a las <b>13:40</b>, salida a las 14:25; la puerta cierra 15 minutos antes. Asientos 27A (Julia) y 27B (Ana).</p>
+        <p class="ins"><a href="qr.html"><b>Ver las tarjetas</b>Julia y Ana</a><a href="https://drive.google.com/file/d/1H5QhWu1QI6KlDdLiTGtw84hA26ydWVVV/view" target="_blank" rel="noopener"><b>Tarjetas de embarque, las dos</b>PDF</a></p></div>
       <div class="card"><h3>Vuelo de ida, 31 dic</h3><p>Embarque a las <b>20:45</b>, salida a las 21:45. Asientos 39J (Julia) y 39K (Ana).</p>
         <p class="ins"><a href="qr.html"><b>Ver los QR</b>Julia y Ana</a><a href="https://drive.google.com/file/d/1jzQKpAdkFePmkVH9D_MbAUGryWqtqdGr/view" target="_blank" rel="noopener"><b>Tarjeta de embarque, Julia</b>PDF</a><a href="https://drive.google.com/file/d/10rOFEiO8_-FK13bbAfKKQRULM52UT-4-/view" target="_blank" rel="noopener"><b>Tarjeta de embarque, Ana</b>PDF</a></p></div>
       <div class="card"><h3>Entrada en Tailandia (TDAC)</h3>
@@ -368,11 +370,11 @@ function renderStatic(){
   $('#count').textContent=toGo>1?'Faltan '+toGo+' días para volar':toGo===1?'¡Volamos mañana!':toGo===0?'¡Hoy volamos! 21:45 desde Barajas':now<='2027-01-15'?'Día '+(dayDiff('2027-01-01',now)+1)+' de 15':'Viaje terminado';
   const t=DAYS.find(d=>d[0]===now);
   const box=$('#todayBox');
-  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=27';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=27">Ver el día completo</a></div>'}
+  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=28';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=28">Ver el día completo</a></div>'}
   const IC={air:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',boat:'<path d="M2 15h20l-3.5 6h-13zM11 2v11H4zM13 5l6 8h-6z"/>',car:'<path d="M5 6h14l3 6v6h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-6zm1.3 2-1.8 4h15l-1.8-4z"/>'};
   const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
   $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
-    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]&&!s[10]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles pics">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=27"'+(d[0]===now?' aria-current="date"':'')+'><span class="pic" data-foto>'+foto(DIAF[d[2]][0],500)+'</span><span class="tx"><b>'+d[1]+' '+d[2]+' ene</b><strong>'+d[4]+'</strong><em>'+DIAF[d[2]][1]+'</em></span></a>').join('')+'</div></section>':'')).join('');
+    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]&&!s[10]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles pics">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=28"'+(d[0]===now?' aria-current="date"':'')+'><span class="pic" data-foto>'+foto(DIAF[d[2]][0],500)+'</span><span class="tx"><b>'+d[1]+' '+d[2]+' ene</b><strong>'+d[4]+'</strong><em>'+DIAF[d[2]][1]+'</em></span></a>').join('')+'</div></section>':'')).join('');
   euros($('#dayGrid'));
 }
 function renderChecks(){
