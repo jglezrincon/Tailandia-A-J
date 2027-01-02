@@ -43,7 +43,7 @@ soi:['wiki:Khao soi','Khao soi','Fideos en sopa de curri y coco']};
 // día -> [foto de portada, presentación, platos]
 const DIAF={
 1:['noche','Aterrizáis en Bangkok y el viaje empieza despacio: cena de barrio, primeras luces de la ciudad y a dormir.',['kra','som']],
-2:['arun','Un Buda de oro de 46 metros, un templo de porcelana al otro lado del río y, al caer la noche, los neones de Chinatown.',['padthai','satay','kra']],
+2:['pho','Un Buda de oro de 46 metros y, después, cena y masaje a un paseo del hotel.',['padthai','satay','kra']],
 3:['chat','Mañana de mercado entre miles de puestos, y por la tarde cambiáis la ciudad por el mar de Andamán.',['mango','mass','satay']],
 4:['rok','Arena blanca y agua transparente. Podéis no moveros de la hamaca o salir a hacer snorkel en Koh Rok.',['mass','satay','tom']],
 5:['muelle','Casas de madera sobre el mar, artesanía y un pueblo que va a su ritmo. O, si os pide el cuerpo, cueva y faro.',['tom','mass','mango']],

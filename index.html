@@ -117,7 +117,7 @@ nav a[aria-current]{background:var(--sea);color:#fff}nav .scroll{scrollbar-width
 @media(max-width:600px){.day{grid-template-columns:66px minmax(0,1fr);gap:12px}.day .when{font-size:19px}
 table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
 </style>
-<script data-k src="fotos.js?v=26"></script>
+<script data-k src="fotos.js?v=27"></script>
 </head>
 <body>
 <header class="hero" data-k>
@@ -285,7 +285,7 @@ table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <footer style="margin-top:28px">Horarios y duraciones orientativos: confirmadlos al reservar.<div class="cred" id="cred"></div></footer>
   </div></section>
 </main>
-<script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true,"h-lanta3":true,"h-lanta":true,"h-mook":true,"h-mook2":true,"v-tst":true,"seguro":true,"tdac":true}}</script>
+<script type="application/json" id="state" data-k>{"done":{"h-bkk1":true,"v-kbv":true,"h-lanta3":true,"h-lanta":true,"h-mook":true,"h-mook2":true,"v-tst":true,"seguro":true,"tdac":true,"sol":true}}</script>
 <script data-k>
 {
 const $=s=>document.querySelector(s);
@@ -297,7 +297,7 @@ const LS='tailandia27';let art=null,timer=null;
 const map=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q+', Thailand');
 const DAYS=[
 ['2027-01-01','Vie','1','MIDO Hotel, Pradiphat Road, Bangkok','Llegada',['Aterrizaje a las 15:30 en Suvarnabhumi','Tren a Phaya Thai y BTS a Saphan Khwai, o Grab directo al hotel','Cena tranquila y a dormir pronto'],'MIDO Hotel, Bangkok'],
-['2027-01-02','Sáb','2','Wat Pho, Bangkok','Templos, río y Chinatown',['Opción A: Gran Palacio a las 8:30 y después Wat Pho','Opción B: Wat Pho y, cruzando en barca, Wat Arun','Drenaje linfático en SAYA LUXE, a las 16:30','Opcional: paseo por Talat Noi','Por la noche, comida callejera en Chinatown (Yaowarat)'],'MIDO Hotel, Bangkok'],
+['2027-01-02','Sáb','2','Wat Pho, Bangkok','Wat Pho y tarde tranquila',['Directas a Wat Pho, en Grab o en metro','Opcional: Wat Arun, cruzando en barca','Vuelta al barrio del hotel y cena por allí','<b>20:00 · Masaje en Sol Massage</b> (reservado)'],'MIDO Hotel, Bangkok'],
 ['2027-01-03','Dom','3','Chatuchak Weekend Market, Bangkok','Chatuchak y vuelo a Krabi',['Mercados de Or Tor Kor (8:15) y Chatuchak (9:00–10:45)','Salida del hotel a las 11:30 hacia Suvarnabhumi','Vuelo VZ342 de Suvarnabhumi (14:25) a Krabi (15:55)','Coche a Koh Lanta (2–3 h); el último ferri sale a las 22:00'],'Lanta Nature House, Koh Lanta'],
 ['2027-01-04','Lun','4','Klong Nin Beach, Koh Lanta','Playa o Koh Rok',['Opción A: playa tranquila en Klong Nin','Opción B: excursión a Koh Rok (día entero)','Opción C: taller de batik y Old Town'],'Lanta Nature House, Koh Lanta'],
 ['2027-01-05','Mar','5','Koh Lanta','Old Town o cueva y faro',['Opción A: playa y Old Town','Opción B: cueva de Khao Mai Kaew, parque nacional y faro','Opción C: taller de batik y Old Town'],'Lanta Nature House, Koh Lanta'],
@@ -335,7 +335,7 @@ const RES=[
 ['h-bkk1','dic','Hotel en Bangkok, 1–3 ene (2 noches): MIDO Hotel',''],
 ['h-bkk2','fin','Hotel en Bangkok, 12–15 ene (3 noches)','Junto al río; el vuelo sale el 15 a las 18:35 de Suvarnabhumi.'],
 ['traslado','fin','Traslado Koh Mook → aeropuerto de Trang, 12 ene, 12:45','Barca y furgoneta, 455 THB por persona (12 €).'],
-['saya','dic','Drenaje linfático en SAYA LUXE, sáb 2 ene, 16:30 (las dos)','60 min, 990 THB por persona (27 €) con la oferta. En GoWabi: «Post-Surgery Recovery Massage (60 min)».<br><a href="https://www.gowabi.com/th/provider/saya-luxe-massage-spa-bangkok-mahanakhon-center-silom" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600">Reservar en GoWabi</a>'],
+['sol','ya','Masaje en Sol Massage, sáb 2 ene, 20:00 (las dos): reservado',''],
 ['asientos','ya','Asientos juntas en Iberojet','Tarifa Basic: van sin asignar.'],
 ['equipaje','ya','Revisar el equipaje de la tarifa Basic','Basic: 10 kg de mano entre maleta (56 × 45 × 25 cm) y accesorio (35 × 30 × 20 cm). Añadir maleta facturada si hace falta.'],
 ['tarjeta','ya','Tarjeta sin comisiones (Wise, Revolut o similar)',''],
@@ -368,11 +368,11 @@ function renderStatic(){
   $('#count').textContent=toGo>1?'Faltan '+toGo+' días para volar':toGo===1?'¡Volamos mañana!':toGo===0?'¡Hoy volamos! 21:45 desde Barajas':now<='2027-01-15'?'Día '+(dayDiff('2027-01-01',now)+1)+' de 15':'Viaje terminado';
   const t=DAYS.find(d=>d[0]===now);
   const box=$('#todayBox');
-  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=26';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=26">Ver el día completo</a></div>'}
+  if(t){const hb=$('#hoyBtn');hb.hidden=false;hb.href='dia.html?d='+t[2]+'&v=27';hb.textContent='Plan de hoy: '+t[4];box.hidden=false;box.innerHTML='<div class="lbl">Hoy, '+t[1]+' '+t[2]+' de enero</div><div class="big">'+t[4]+'</div><ul style="margin:0;padding-left:18px">'+t[5].map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="lbl" style="margin-top:8px">Dormís en: '+t[6]+' · <a href="'+map(t[3])+'">Ver en el mapa</a> · <a href="dia.html?d='+t[2]+'&v=27">Ver el día completo</a></div>'}
   const IC={air:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>',boat:'<path d="M2 15h20l-3.5 6h-13zM11 2v11H4zM13 5l6 8h-6z"/>',car:'<path d="M5 6h14l3 6v6h-2a2 2 0 0 1-4 0H8a2 2 0 0 1-4 0H2v-6zm1.3 2-1.8 4h15l-1.8-4z"/>'};
   const ic=k=>'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">'+IC[k]+'</svg>';
   $('#dayGrid').innerHTML=STOPS.map(s=>'<div class="leg"><div class="ics">'+s[3].map(ic).join('')+'</div><div><b>'+s[4]+'</b><span>'+s[5]+'</span></div></div>'+
-    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]&&!s[10]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles pics">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=26"'+(d[0]===now?' aria-current="date"':'')+'><span class="pic" data-foto>'+foto(DIAF[d[2]][0],500)+'</span><span class="tx"><b>'+d[1]+' '+d[2]+' ene</b><strong>'+d[4]+'</strong><em>'+DIAF[d[2]][1]+'</em></span></a>').join('')+'</div></section>':'')).join('');
+    (s[2].length?'<section class="stop" style="--k:'+s[1]+'"><h3>'+s[0]+'<small>'+s[6]+'</small></h3><details class="bed"><summary><b>'+s[7]+'</b><i>'+(s[8]===1?'Reservado':s[8]||'Por reservar')+'</i></summary><ul>'+s[9].map(t=>'<li>'+t+'</li>').join('')+(s[8]&&!s[10]?'<li><a href="'+map(s[7]+' '+s[0])+'">Ver en el mapa</a></li>':'')+'</ul></details><div class="tiles pics">'+DAYS.filter(d=>s[2].includes(+d[2])).map(d=>'<a href="dia.html?d='+d[2]+'&v=27"'+(d[0]===now?' aria-current="date"':'')+'><span class="pic" data-foto>'+foto(DIAF[d[2]][0],500)+'</span><span class="tx"><b>'+d[1]+' '+d[2]+' ene</b><strong>'+d[4]+'</strong><em>'+DIAF[d[2]][1]+'</em></span></a>').join('')+'</div></section>':'')).join('');
   euros($('#dayGrid'));
 }
 function renderChecks(){
@@ -419,7 +419,7 @@ const LAN=['Hotel: Lanta Nature House',2610,'r'],MKP=['Hotel: Happy Time, con de
 const BUD=[
 [0,'Antes de salir',[['Vuelos Madrid–Bangkok, ida y vuelta',{e:1506.6},'p'],['Seguro de viaje: IATI Mochilero',{e:202.42},'p'],e('eSIM de datos',{e:20}),e('Tasa de entrada, si llega a cobrarse',600)]],
 [1,'Llegada',[['Hotel: MIDO, con desayuno',1259,'r'],e('Grab al hotel',400),e('Cena',500),e('Masaje',1000)]],
-[2,'Templos y Chinatown',[['Hotel: MIDO, con desayuno',1259,'r'],e('Metro y barca',200),e('Entrada a Wat Pho',600),e('Entrada a Wat Arun',400),e('Comida',400),e('Masaje: drenaje en SAYA LUXE',1980),e('Cena en Chinatown',600)]],
+[2,'Wat Pho y masaje',[['Hotel: MIDO, con desayuno',1259,'r'],e('Grab o metro, ida y vuelta',400),e('Entrada a Wat Pho',600),e('Entrada a Wat Arun',400),e('Comida',400),e('Masaje en Sol Massage',1500),e('Cena',500)]],
 [3,'Vuelo a Krabi y Lanta',[['Vuelo a Krabi',{e:184.14},'p'],LAN,e('Grab al aeropuerto',400),e('Comida',400),e('Coche a Koh Lanta',2400),e('Cena',500)]],
 [4,'Koh Rok',[LAN,e('Desayuno',400),e('Excursión a Koh Rok, con comida y parque',4300),e('Cena',600)]],
 [5,'Playa y Old Town',[LAN,e('Desayuno',400),e('Comida',300),e('Taxi a Old Town, ida y vuelta',800),e('Masaje',1000),e('Cena',600)]],
